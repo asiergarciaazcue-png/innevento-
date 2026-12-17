@@ -16,5 +16,6 @@ fotos no 16:9 encajadas enteras sobre fondo desenfocado, orden por nombre.
 | `--no-zoom` | imágenes estáticas |
 | `--shuffle` | orden aleatorio |
 | `--music cancion.mp3` | añade música con fade in/out |
+| `--outro mosaico.mp4` | encadena otro vídeo al final con fundido |
 
 100 fotos × 3,5 s ≈ 5:50 de vídeo.

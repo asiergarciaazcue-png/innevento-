@@ -136,6 +136,7 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--shuffle", action="store_true", help="Orden aleatorio (por defecto: orden por nombre)")
     ap.add_argument("--music", type=Path, help="Audio opcional (se recorta y hace fade out al final)")
+    ap.add_argument("--outro", type=Path, help="Vídeo a encadenar al final con fundido (p. ej. el mosaico)")
     ap.add_argument("--batch", type=int, default=20, help="Clips por lote al unir (def. 20)")
     ap.add_argument("--jobs", type=int, default=4, help="Procesos en paralelo (def. 4)")
     a = ap.parse_args()
@@ -182,6 +183,20 @@ def main():
         print("  Montaje final")
         video = work / "video.mp4"
         total = xfade_join(batches, blens, video, a)
+
+        if a.outro:
+            print("  Añadiendo outro")
+            olen = float(subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                 "-of", "csv=p=0", str(a.outro)], capture_output=True, text=True).stdout)
+            outro = work / "outro.mp4"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a.outro), "-vf",
+                 f"scale={a.width}:{a.height}:force_original_aspect_ratio=decrease,"
+                 f"pad={a.width}:{a.height}:(ow-iw)/2:(oh-ih)/2,fps={a.fps},format=yuv420p",
+                 "-c:v", "libx264", "-crf", "16", "-an", str(outro)])
+            joined = work / "video_outro.mp4"
+            total = xfade_join([video, outro], [total, olen], joined, a)
+            video = joined
 
         if a.music:
             fade_start = max(0.0, total - 3)
