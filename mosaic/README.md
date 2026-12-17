@@ -1,5 +1,16 @@
 # Mosaico de fotos que forma un logotipo
 
+## Colegio de Enfermería de Bizkaia (configuración guardada)
+
+```bash
+bash mosaic/run_colegio.sh RUTA/A/DIBUJOS
+```
+
+Logo en azul marino `#1c3f7a` sobre fondo blanco, cuadrícula 80x45, ~11,5 s.
+Para probar sin material real: `python3 mosaic/demo/fake_drawings.py dibujos_prueba`.
+
+## Uso general
+
 ```bash
 python3 mosaic/make_mosaic.py RUTA/A/FOTOS logo.png -o mosaico
 ```
@@ -17,6 +28,8 @@ se repite unas 20 veces, colocadas de forma que nunca quede una junto a sí mism
 | `--mode shape --bg "#0b1a33"` | las fotos solo rellenan la silueta del logo, sobre fondo liso |
 | `--cols 80` | más casillas = logo más definido, fotos más pequeñas |
 | `--tint 0.6` | menos tinte = fotos más reconocibles, logo menos marcado |
+| `--logo-color "#1c3f7a"` | recolorea el logo (para logos blancos) |
+| `--bg-tint 0.1` | las fotos fuera del logo apenas se tiñen y conservan sus colores |
 | `--overlay 0` | sin logo nítido encima al final |
 | `--logo-scale 0.6` | logo más pequeño en pantalla |
 | `--build 6 --hold 4` | duración del montaje y del plano final |

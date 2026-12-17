@@ -62,9 +62,13 @@ def load_tiles(folder: Path, size: int):
     return tiles
 
 
-def load_logo(path: Path, W: int, H: int, scale: float, bg):
+def load_logo(path: Path, W: int, H: int, scale: float, bg, color=None):
     """Devuelve el logo sobre el lienzo (RGB) y su máscara (0..1)."""
     logo = Image.open(path).convert("RGBA")
+    if color:  # recolorea el logo (p. ej. logo blanco -> azul corporativo)
+        solid = Image.new("RGBA", logo.size, ImageColor.getrgb(color) + (255,))
+        solid.putalpha(logo.split()[3])
+        logo = solid
     logo = ImageOps.contain(logo, (int(W * scale), int(H * scale)), Image.LANCZOS)
     canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     canvas.paste(logo, ((W - logo.width) // 2, (H - logo.height) // 2), logo)
@@ -112,6 +116,9 @@ def main():
     ap.add_argument("--logo-scale", type=float, default=0.8, help="Tamaño del logo respecto a la pantalla (def. 0.8)")
     ap.add_argument("--bg", default="#ffffff", help="Color de fondo detrás del logo (def. blanco)")
     ap.add_argument("--tint", type=float, default=0.75, help="Cuánto se tiñen las fotos con el color del logo, 0-1 (def. 0.75)")
+    ap.add_argument("--bg-tint", type=float, help="Tinte de las fotos fuera del logo (def. igual que --tint). "
+                    "Bajo = las fotos del fondo conservan sus colores")
+    ap.add_argument("--logo-color", help='Recolorea el logo, p. ej. "#1d3461" (útil si el logo es blanco)')
     ap.add_argument("--overlay", type=float, default=0.25, help="Opacidad del logo nítido revelado al final, 0-1 (def. 0.25)")
     ap.add_argument("--build", type=float, default=5.0, help="Segundos que tarda en montarse (def. 5)")
     ap.add_argument("--reveal", type=float, default=1.5, help="Segundos del revelado del logo (def. 1.5)")
@@ -133,7 +140,8 @@ def main():
     bg = ImageColor.getrgb(a.bg)
 
     tiles = load_tiles(a.folder, tile)
-    flat, logo_rgba, alpha = load_logo(a.logo, W, H, a.logo_scale, bg)
+    flat, logo_rgba, alpha = load_logo(a.logo, W, H, a.logo_scale, bg, a.logo_color)
+    bg_tint = a.tint if a.bg_tint is None else a.bg_tint
     flat_np = np.asarray(flat, dtype=np.float32)
 
     # Color objetivo y "cuánto logo" hay en cada casilla
@@ -157,7 +165,8 @@ def main():
                 continue
             t = tiles[grid[r, c]]
             shifted = np.clip(t - t.mean(axis=(0, 1)) + targets[r, c], 0, 255)
-            out = t * (1 - a.tint) + shifted * a.tint
+            k = bg_tint + (a.tint - bg_tint) * min(1.0, cover[r, c] * 1.5)
+            out = t * (1 - k) + shifted * k
             mosaic[r * tile:(r + 1) * tile, c * tile:(c + 1) * tile] = out
             cells.append((r, c))
     mosaic_img = Image.fromarray(mosaic.astype(np.uint8))
