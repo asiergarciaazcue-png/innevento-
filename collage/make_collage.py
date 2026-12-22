@@ -150,8 +150,7 @@ def main():
     ap.add_argument("--board", default="#1c3f7a", help="Color del tablero (def. azul marino)")
     ap.add_argument("--size", type=float, default=0.27, help="Ancho de cada dibujo respecto a la pantalla (def. 0.27)")
     ap.add_argument("--max-rotation", type=float, default=12, help="Giro máximo en grados (def. 12)")
-    ap.add_argument("--first-interval", type=float, default=1.0, help="Segundos entre los primeros dibujos (def. 1.0)")
-    ap.add_argument("--last-interval", type=float, default=0.22, help="Segundos entre los últimos dibujos (def. 0.22)")
+    ap.add_argument("--interval", type=float, default=0.5, help="Segundos entre dibujo y dibujo, constante (def. 0.5)")
     ap.add_argument("--stick", type=float, default=0.45, help="Duración del gesto de pegar (def. 0.45)")
     ap.add_argument("--overhang", type=float, default=0.2, help="Cuánto pueden salirse por el borde (def. 0.2)")
     ap.add_argument("--limit", type=int, help="Usar solo los N primeros dibujos")
@@ -159,7 +158,9 @@ def main():
     ap.add_argument("--logo", type=Path, help="Logo para el cierre (se muestra en blanco)")
     ap.add_argument("--logo-color", default="#ffffff")
     ap.add_argument("--hold", type=float, default=1.5, help="Segundos con el collage completo antes del cierre")
-    ap.add_argument("--outro", type=float, default=4.0, help="Segundos del cierre con logo")
+    ap.add_argument("--fade", type=float, default=1.5, help="Segundos del fundido de los dibujos al tablero vacío")
+    ap.add_argument("--outro", type=float, default=2.5, help="Segundos con el logo totalmente visible")
+    ap.add_argument("--tail", type=float, default=0.4, help="Segundos de tablero vacío al final (enlaza con el inicio)")
     ap.add_argument("--seed", type=int, default=3)
     a = ap.parse_args()
 
@@ -174,14 +175,18 @@ def main():
         sys.exit(f"No hay imágenes en {a.folder}")
     n = len(paths)
 
-    # Momentos de llegada: empieza despacio y se acelera
-    times, t = [], 0.6
-    for i in range(n):
-        times.append(t)
-        p = smooth(i / max(1, n - 1) * 1.6)
-        t += a.first_interval + (a.last_interval - a.first_interval) * p
+    # Momentos de llegada: ritmo constante
+    times = [0.6 + i * a.interval for i in range(n)]
     end_build = times[-1] + a.stick
-    total_t = end_build + a.hold + (a.outro if a.logo else 0.5)
+    # Cierre en bucle: fundido al tablero vacío, entra el logo, sale el logo,
+    # y el último fotograma es el tablero vacío igual que el primero.
+    LOGO_IN_AT, LOGO_IN, LOGO_OUT = 0.6, 1.2, 1.0
+    out0 = end_build + a.hold
+    if a.logo:
+        logo_out_at = out0 + LOGO_IN_AT + LOGO_IN + a.outro
+        total_t = logo_out_at + LOGO_OUT + a.tail
+    else:
+        total_t = out0 + a.fade + a.tail
     total = int(total_t * fps)
     print(f"{n} dibujos · duración {int(total_t // 60)}:{int(total_t % 60):02d} · {W}x{H}")
 
@@ -241,7 +246,6 @@ def main():
         "-movflags", "+faststart", str(a.output),
     ], stdin=subprocess.PIPE)
 
-    dim_color = ImageColor.getrgb(a.board)
     for f in range(total):
         t = f / fps
         # Fijar al tablero los que ya están pegados
@@ -254,17 +258,19 @@ def main():
                 break
             render_card(frame, it, (t - it["t0"]) / a.stick)
 
-        # Cierre: el tablero se oscurece y aparece el logo
-        if logo_img is not None and t > end_build + a.hold:
-            p = smooth((t - end_build - a.hold) / 1.2)
-            veil = Image.new("RGBA", (W, H), dim_color + (int(205 * p),))
-            frame.alpha_composite(veil)
-            q = smooth((t - end_build - a.hold - 0.4) / 1.2)
-            if q > 0:
-                s = 0.92 + 0.08 * q
-                lg = logo_img.resize((int(logo_img.width * s), int(logo_img.height * s)), Image.LANCZOS)
-                lg.putalpha(lg.split()[3].point(lambda v: int(v * q)))
-                frame.alpha_composite(lg, ((W - lg.width) // 2, (H - lg.height) // 2))
+        # Cierre: los dibujos se funden con el tablero vacío (mismo azul del inicio)
+        if t > out0:
+            p = smooth((t - out0) / a.fade)
+            frame = board.copy() if p >= 1 else Image.blend(frame, board, p)
+            if logo_img is not None:
+                q_in = smooth((t - out0 - LOGO_IN_AT) / LOGO_IN)
+                q_out = smooth((t - logo_out_at) / LOGO_OUT)
+                q = q_in * (1 - q_out)
+                if q > 0:
+                    s = 0.92 + 0.08 * q_in + 0.04 * q_out
+                    lg = logo_img.resize((int(logo_img.width * s), int(logo_img.height * s)), Image.LANCZOS)
+                    lg.putalpha(lg.split()[3].point(lambda v: int(v * q)))
+                    frame.alpha_composite(lg, ((W - lg.width) // 2, (H - lg.height) // 2))
 
         proc.stdin.write(frame.convert("RGB").tobytes())
         if (f + 1) % fps == 0 or f + 1 == total:
