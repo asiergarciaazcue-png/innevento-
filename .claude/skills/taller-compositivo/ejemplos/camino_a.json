@@ -1,0 +1,140 @@
+{
+ "titulo": "Camino A - La luz encendida",
+ "intencion": "Llegar tarde a un sitio que ya no existe",
+ "tonica": "D",
+ "modo": "mayor",
+ "bpm": 72,
+ "motivos": {
+  "M": [
+   [
+    5,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  "R": [
+   [
+    4,
+    1
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "secciones": [
+  {
+   "nombre": "Idea",
+   "compases": 8,
+   "intensidad": 0.45,
+   "sensacion": "Recuerdo cálido que duele",
+   "por_que": "En el tercer compás un acorde feliz se vuelve menor: la misma melodía, con otra luz",
+   "acordes": [
+    [
+     "Dmaj7",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/F#",
+     1
+    ],
+    [
+     "Bm7",
+     1
+    ],
+    [
+     "Em9",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0
+    },
+    {
+     "motivo": "R",
+     "inicio": 8
+    },
+    {
+     "motivo": "M",
+     "inicio": 16
+    },
+    {
+     "notas": [
+      [
+       4,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       10,
+       4
+      ]
+     ],
+     "inicio": 24
+    }
+   ]
+  }
+ ]
+}

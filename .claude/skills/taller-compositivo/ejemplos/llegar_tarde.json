@@ -1,0 +1,756 @@
+{
+ "titulo": "Llegar tarde",
+ "intencion": "Llegar tarde a un sitio que ya no existe",
+ "tonica": "D",
+ "modo": "mayor",
+ "bpm": 66,
+ "reverb": 3,
+ "motivos": {
+  "M": [
+   [
+    5,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    5,
+    2
+   ]
+  ],
+  "R": [
+   [
+    4,
+    1
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "secciones": [
+  {
+   "nombre": "Llegada",
+   "compases": 4,
+   "intensidad": 0.18,
+   "sensacion": "Reconocer el lugar de lejos",
+   "por_que": "Solo dos acordes y el comienzo del motivo, sin terminar",
+   "acordes": [
+    [
+     "Gmaj7",
+     2
+    ],
+    [
+     "D/F#",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 5,
+     "fragmento": [
+      0,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Tema",
+   "compases": 8,
+   "intensidad": 0.36,
+   "sensacion": "Recuerdo cálido, con una grieta",
+   "por_que": "Sol mayor pasa a Sol menor en el compás 3: cambia una sola nota y se nubla. La frase acaba sin llegar a casa",
+   "acordes": [
+    [
+     "Dmaj7",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/F#",
+     1
+    ],
+    [
+     "Bm7",
+     1
+    ],
+    [
+     "Em9",
+     1
+    ],
+    [
+     "A7sus4",
+     1
+    ],
+    [
+     "Dadd9",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0
+    },
+    {
+     "motivo": "R",
+     "inicio": 8
+    },
+    {
+     "motivo": "M",
+     "inicio": 16
+    },
+    {
+     "notas": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "inicio": 24
+    }
+   ]
+  },
+  {
+   "nombre": "Tema con compañía",
+   "compases": 8,
+   "intensidad": 0.5,
+   "sensacion": "El recuerdo se llena de detalles",
+   "por_que": "Mismos acordes; una segunda voz baja Si, Si bemol, La y hace audible la grieta",
+   "acordes": [
+    [
+     "Dmaj7",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/F#",
+     1
+    ],
+    [
+     "Bm7",
+     1
+    ],
+    [
+     "Em9",
+     1
+    ],
+    [
+     "A7sus4",
+     1
+    ],
+    [
+     "Dadd9",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "contra",
+    "arpegio"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0
+    },
+    {
+     "motivo": "R",
+     "inicio": 8
+    },
+    {
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       10,
+       1.5
+      ],
+      [
+       9,
+       0.5
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ],
+     "inicio": 16
+    },
+    {
+     "notas": [
+      [
+       8,
+       2
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       4
+      ]
+     ],
+     "inicio": 24
+    }
+   ],
+   "contra": [
+    {
+     "notas": [
+      [
+       3,
+       4
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       "b6",
+       4
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Ya no está",
+   "compases": 8,
+   "intensidad": 0.42,
+   "sensacion": "Darse cuenta",
+   "por_que": "Gira a Si menor, el bajo desciende y el motivo aparece del revés: lo que subía ahora baja",
+   "acordes": [
+    [
+     "Bm",
+     1
+    ],
+    [
+     "Bm/A",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "F#7b9",
+     1
+    ],
+    [
+     "Bm",
+     1
+    ],
+    [
+     "Bm/A",
+     1
+    ],
+    [
+     "Em9",
+     1
+    ],
+    [
+     "A9sus4",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "contra"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0,
+     "invertir": true
+    },
+    {
+     "notas": [
+      [
+       7,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       "#5",
+       2
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "inicio": 8
+    },
+    {
+     "motivo": "M",
+     "inicio": 16,
+     "invertir": true
+    },
+    {
+     "notas": [
+      [
+       9,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       9,
+       2
+      ]
+     ],
+     "inicio": 24
+    }
+   ],
+   "contra": [
+    {
+     "notas": [
+      [
+       "r",
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       "r",
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Correr igualmente",
+   "compases": 4,
+   "intensidad": 0.62,
+   "sensacion": "Querer llegar aunque sea tarde",
+   "por_que": "El bajo se clava en La mientras todo cambia encima, y el motivo se trocea",
+   "acordes": [
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "A7sus4",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "A7",
+     1
+    ]
+   ],
+   "bajo_pedal": "A",
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "arpegio",
+    "pulso"
+   ],
+   "pulso": {
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0,
+     "fragmento": [
+      0,
+      3
+     ]
+    },
+    {
+     "motivo": "M",
+     "inicio": 4,
+     "fragmento": [
+      0,
+      3
+     ],
+     "transponer": 1
+    },
+    {
+     "motivo": "R",
+     "inicio": 8,
+     "fragmento": [
+      0,
+      3
+     ]
+    },
+    {
+     "notas": [
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       11,
+       2
+      ]
+     ],
+     "inicio": 12
+    }
+   ]
+  },
+  {
+   "nombre": "Verlo entero",
+   "compases": 8,
+   "intensidad": 0.92,
+   "sensacion": "Por un momento, existe",
+   "por_que": "El motivo sube y toca la única nota más aguda de la pieza. Si bemol y Do son acordes prestados del tono menor: grandeza con sombra",
+   "acordes": [
+    [
+     "Dadd9",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/F#",
+     1
+    ],
+    [
+     "Bbmaj7",
+     1
+    ],
+    [
+     "Cadd9",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/A",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "contra",
+    "arpegio",
+    "percusion"
+   ],
+   "arpegio": {
+    "orden": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "paso": 0.5
+   },
+   "percusion": {
+    "golpe": [
+     1,
+     5
+    ]
+   },
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0,
+     "transponer": 2
+    },
+    {
+     "motivo": "R",
+     "inicio": 8
+    },
+    {
+     "notas": [
+      [
+       "b10",
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       3
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       "b6",
+       2
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       9,
+       3
+      ]
+     ],
+     "inicio": 16
+    }
+   ],
+   "contra": [
+    {
+     "notas": [
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       4
+      ],
+      [
+       "b6",
+       4
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       "b3",
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "La puerta abierta",
+   "compases": 6,
+   "intensidad": 0.2,
+   "sensacion": "Quedarse mirando",
+   "por_que": "Vuelve el tema casi solo y acaba en Sol, no en Re: la pieza no regresa a casa porque la casa no está",
+   "acordes": [
+    [
+     "Dmaj7",
+     1
+    ],
+    [
+     "Gmaj7",
+     1
+    ],
+    [
+     "Gm6",
+     1
+    ],
+    [
+     "D/F#",
+     1
+    ],
+    [
+     "Gadd9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 0
+    },
+    {
+     "motivo": "R",
+     "inicio": 8
+    },
+    {
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       10,
+       7
+      ]
+     ],
+     "inicio": 16
+    }
+   ]
+  }
+ ]
+}

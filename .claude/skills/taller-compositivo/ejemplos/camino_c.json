@@ -1,0 +1,139 @@
+{
+ "titulo": "Camino C - El reloj",
+ "intencion": "Llegar tarde a un sitio que ya no existe",
+ "tonica": "C",
+ "modo": "menor",
+ "bpm": 112,
+ "pulsos_compas": 5,
+ "motivos": {
+  "M": [
+   [
+    5,
+    1
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "secciones": [
+  {
+   "nombre": "Idea",
+   "compases": 12,
+   "intensidad": 0.55,
+   "sensacion": "Correr sabiendo que no llegas",
+   "por_que": "El bajo baja escalón a escalón y el compás de cinco tropieza siempre: hay prisa, pero nunca se acomoda",
+   "acordes": [
+    [
+     "Cm",
+     1
+    ],
+    [
+     "Cm/Bb",
+     1
+    ],
+    [
+     "Abmaj7",
+     1
+    ],
+    [
+     "G7sus4",
+     1
+    ],
+    [
+     "Cm",
+     1
+    ],
+    [
+     "Cm/Bb",
+     1
+    ],
+    [
+     "Abmaj7",
+     1
+    ],
+    [
+     "Fm9",
+     1
+    ],
+    [
+     "Cm/G",
+     1
+    ],
+    [
+     "Abmaj7",
+     1
+    ],
+    [
+     "G7sus4",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio",
+    "melodia"
+   ],
+   "arpegio": {
+    "orden": [
+     0,
+     2,
+     1,
+     3,
+     2
+    ],
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "motivo": "M",
+     "inicio": 10
+    },
+    {
+     "motivo": "M",
+     "inicio": 30,
+     "transponer": 1
+    },
+    {
+     "notas": [
+      [
+       8,
+       2
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       4,
+       10
+      ]
+     ],
+     "inicio": 45
+    }
+   ]
+  }
+ ]
+}

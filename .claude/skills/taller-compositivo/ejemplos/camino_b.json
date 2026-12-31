@@ -1,0 +1,111 @@
+{
+ "titulo": "Camino B - El solar",
+ "intencion": "Llegar tarde a un sitio que ya no existe",
+ "tonica": "E",
+ "modo": "dorico",
+ "bpm": 56,
+ "reverb": 3.5,
+ "secciones": [
+  {
+   "nombre": "Idea",
+   "compases": 8,
+   "intensidad": 0.3,
+   "sensacion": "Hueco: ni triste ni alegre",
+   "por_que": "Los acordes no tienen tercera, que es la nota que decide entre alegre y triste. El bajo no se mueve y la melodía calla",
+   "acordes": [
+    [
+     "Esus2",
+     2
+    ],
+    [
+     "Dsus2",
+     1
+    ],
+    [
+     "Asus2",
+     1
+    ],
+    [
+     "Esus2",
+     2
+    ],
+    [
+     "Bsus4",
+     1
+    ],
+    [
+     "Esus2",
+     1
+    ]
+   ],
+   "bajo_pedal": "E",
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       8,
+       1
+      ]
+     ],
+     "inicio": 2
+    },
+    {
+     "notas": [
+      [
+       8,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "inicio": 10
+    },
+    {
+     "notas": [
+      [
+       1,
+       1
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "inicio": 19
+    },
+    {
+     "notas": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "inicio": 26
+    }
+   ]
+  }
+ ]
+}
