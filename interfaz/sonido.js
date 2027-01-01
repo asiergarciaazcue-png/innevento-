@@ -4,6 +4,8 @@ const X = [.1, .2, .35, .55, .8, 1], hz = m => 440 * 2 ** ((m - 69) / 12), db = 
 const tabla = (t, i) => { if (i <= X[0]) return t[0]; for (let k = 1; k < 6; k++) if (i <= X[k]) return t[k - 1] + (t[k] - t[k - 1]) * (i - X[k - 1]) / (X[k] - X[k - 1]); return t[5]; };
 const NIVEL = { pad: [-32, -30, -27, -21, -18, -13.5], pulso: [-40, -38, -32, -23, -17.5, -13], arpegio: [-27, -26, -24, -22, -21, -18], bajo: [-26, -24, -22.5, -19.5, -17.5, -13], muro: [-90, -90, -90, -60, -24, -13], melodia: [-22, -20, -18, -16, -13, -9], contra: [-26, -24, -22, -20, -17, -13], flux: [-25, -25, -25, -24, -22, -17], percusion: [-14, -13, -12, -10, -8, -6] };
 const BRILLO = { pad: [420, 540, 950, 2000, 3600, 7500], pulso: [600, 700, 1100, 2600, 4500, 9000], arpegio: [900, 1100, 1900, 3200, 4500, 6000], muro: [200, 200, 250, 300, 1200, 4000] };
+// volumen de escucha: sube más lo suave que lo fuerte para que se oiga en un portátil o un móvil
+const ESCUCHA = [11, 10.5, 10, 9.5, 9, 6];
 const SALA = { pad: .4, pulso: .5, muro: .25, arpegio: .7, bajo: .02, melodia: .9, contra: .9, flux: .25, percusion: .5 };
 const irs = new Map();
 function ir(ctx) {
@@ -90,7 +92,7 @@ function sucesos(o, neutro) {
   for (let t = 0; t < o.seg + .2; t += .2) pon(t, .2, (g, x) => {
     const b = t / q, i = I.en(b + .02), ct = .05;
     for (const k in g.bus) { g.bus[k].niv.gain.setTargetAtTime(db(neutro ? tabla(NIVEL[k], .55) + 10 * (i - .5) : tabla(NIVEL[k], i)) * 1.05, x, ct); g.bus[k].fil?.frequency.setTargetAtTime(tabla(BRILLO[k], i), x, ct); }
-    const a = neutro ? 1 : db(tabla([-1, -1, -1, 0, 2, 6], i)); g.pre.gain.setTargetAtTime(a / 3, x, ct); g.post.gain.setTargetAtTime(1 / Math.max(1, a ** .75), x, ct);
+    const a = neutro ? 1 : db(tabla([-1, -1, -1, 0, 2, 6], i)); g.pre.gain.setTargetAtTime(a / 3, x, ct); g.post.gain.setTargetAtTime(db(neutro ? 7 : tabla(ESCUCHA, i)) / Math.max(1, a ** .75), x, ct);
   });
   for (const [a, b] of vacios) { pon(a, .05, (g, x) => { for (const k in g.bus) g.bus[k].vac.gain.setTargetAtTime(.16, x, .06); }); pon(b - .03, .03, (g, x) => { for (const k in g.bus) g.bus[k].vac.gain.setTargetAtTime(1, x, .01); }); }
   return L.sort((a, b) => a.t - b.t);
@@ -98,7 +100,7 @@ function sucesos(o, neutro) {
 class Reproductor {
   constructor() { this.ctx = null; this.g = null; this.alAcabar = null; }
   async tocar(o, { desde = 0, neutro = false } = {}) {
-    this.parar(); this.ctx ||= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); const turno = this.turno = {}; await this.ctx.resume(); if (this.turno !== turno) return;
+    this.parar(); try { navigator.audioSession.type = 'playback'; } catch { } this.ctx ||= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); const turno = this.turno = {}; await this.ctx.resume(); if (this.turno !== turno) return;
     const g = this.g = grafo(this.ctx, neutro), L = sucesos(o, neutro), t0 = this.t0 = this.ctx.currentTime + .15 - desde; this.fin = o.seg; let k = 0;
     while (k < L.length && L[k].t < desde) { const e = L[k++], falta = e.t + e.d - desde; if (falta > .25 && e.d > .21) e.f(g, t0 + desde, falta, desde - e.t); }
     const paso = () => { const h = this.ctx.currentTime - t0 + 1.2; while (k < L.length && L[k].t < h) { const e = L[k++]; e.f(g, Math.max(t0 + e.t, this.ctx.currentTime), e.d, 0); } if (this.pos() >= o.seg + 2.5) { this.parar(); this.alAcabar?.(); } };
