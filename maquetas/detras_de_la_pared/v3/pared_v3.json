@@ -1,0 +1,694 @@
+{
+ "titulo": "Detrás de la pared v3",
+ "intencion": "Tragedia de la pérdida de un hijo",
+ "tonica": "E",
+ "modo": "menor",
+ "bpm": 56,
+ "pulsos_compas": 4,
+ "octava_melodia": 4,
+ "secciones": [
+  {
+   "nombre": "Lluvia",
+   "compases": 8,
+   "intensidad": 0.14,
+   "intensidad_fin": 0.22,
+   "sensacion": "La ciudad de noche, después de la noticia",
+   "por_que": "Un bajo que no se mueve, golpes muy lejanos y una voz que no es de nadie",
+   "acordes": [
+    [
+     "E5",
+     4
+    ],
+    [
+     "Emadd9",
+     4
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo"
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 9,
+     "dur": 20,
+     "puntos": [
+      [
+       0,
+       5
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       10,
+       6
+      ],
+      [
+       20,
+       5
+      ]
+     ],
+     "extraneza": 0.4,
+     "octava": 0,
+     "volumen": 0.9
+    }
+   ]
+  },
+  {
+   "nombre": "Luces abajo",
+   "compases": 8,
+   "intensidad": 0.3,
+   "intensidad_fin": 0.36,
+   "sensacion": "Todo sigue funcionando sin él",
+   "por_que": "El bajo baja escalón a escalón, Mi, Re, Do, Si: el gesto clásico del lamento",
+   "acordes": [
+    [
+     "Emadd9",
+     2
+    ],
+    [
+     "G/D",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Fmaj7",
+     1
+    ],
+    [
+     "B7sus4",
+     0.5
+    ],
+    [
+     "B",
+     0.5
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio"
+   ],
+   "arpegio": {
+    "orden": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "paso": 1
+   }
+  },
+  {
+   "nombre": "El lamento",
+   "compases": 8,
+   "intensidad": 0.42,
+   "intensidad_fin": 0.48,
+   "sensacion": "Alguien lo dice en voz alta",
+   "por_que": "Una sola voz de metal, con notas que se arrastran. Acaba en Mi-Fa-Mi, las tres notas de la primera versión, y cae",
+   "acordes": [
+    [
+     "Emadd9",
+     2
+    ],
+    [
+     "G/D",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Fmaj7",
+     1
+    ],
+    [
+     "B7sus4",
+     0.5
+    ],
+    [
+     "B",
+     0.5
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 1,
+     "notas": [
+      [
+       5,
+       1.5
+      ],
+      [
+       6,
+       0.5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 9,
+     "notas": [
+      [
+       8,
+       1
+      ],
+      [
+       10,
+       3.5
+      ],
+      [
+       9,
+       0.5
+      ],
+      [
+       8,
+       1.5
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 17,
+     "notas": [
+      [
+       10,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       8,
+       3.5
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 25,
+     "notas": [
+      [
+       "E5",
+       1
+      ],
+      [
+       "F5",
+       2
+      ],
+      [
+       "E5",
+       2
+      ],
+      [
+       "D#5",
+       2
+      ]
+     ],
+     "octava": 0
+    }
+   ]
+  },
+  {
+   "nombre": "Coro",
+   "compases": 8,
+   "intensidad": 0.52,
+   "intensidad_fin": 0.62,
+   "sensacion": "Otros lo lloran también",
+   "por_que": "El mismo lamento, ahora con coro y campana",
+   "acordes": [
+    [
+     "Emadd9",
+     2
+    ],
+    [
+     "G/D",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Fmaj7",
+     1
+    ],
+    [
+     "B7sus4",
+     0.5
+    ],
+    [
+     "B",
+     0.5
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "arpegio"
+   ],
+   "arpegio": {
+    "orden": [
+     3,
+     1,
+     2,
+     0
+    ],
+    "paso": 1
+   },
+   "melodia": [
+    {
+     "inicio": 1,
+     "notas": [
+      [
+       5,
+       1.5
+      ],
+      [
+       6,
+       0.5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 9,
+     "notas": [
+      [
+       8,
+       1
+      ],
+      [
+       12,
+       3.5
+      ],
+      [
+       11,
+       0.5
+      ],
+      [
+       10,
+       1.5
+      ]
+     ]
+    },
+    {
+     "inicio": 17,
+     "notas": [
+      [
+       10,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       8,
+       3.5
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 25,
+     "notas": [
+      [
+       "E5",
+       1
+      ],
+      [
+       "F5",
+       2
+      ],
+      [
+       "E5",
+       2
+      ],
+      [
+       "D#5",
+       2
+      ]
+     ],
+     "octava": 0
+    }
+   ]
+  },
+  {
+   "nombre": "No puede ser",
+   "compases": 6,
+   "intensidad": 0.55,
+   "intensidad_fin": 0.85,
+   "vacio_final": 1.5,
+   "sensacion": "Resistirse",
+   "por_que": "Un latido, y los acordes suben en contra del bajo que bajaba",
+   "acordes": [
+    [
+     "Am9",
+     2
+    ],
+    [
+     "Bm7",
+     1
+    ],
+    [
+     "Cmaj7",
+     1
+    ],
+    [
+     "D6",
+     1
+    ],
+    [
+     "B7sus4",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 1,
+     "notas": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       9,
+       3.5
+      ]
+     ]
+    },
+    {
+     "inicio": 12,
+     "notas": [
+      [
+       10,
+       3.5
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       11,
+       3.5
+      ]
+     ]
+    }
+   ],
+   "flux": [
+    {
+     "tipo": "metal",
+     "inicio": 8,
+     "dur": 14,
+     "nota": 1,
+     "volumen": 0.8
+    }
+   ]
+  },
+  {
+   "nombre": "Tragedia",
+   "compases": 8,
+   "intensidad": 0.95,
+   "intensidad_fin": 0.95,
+   "sensacion": "Se acepta, y eso es lo peor",
+   "por_que": "El lamento completo con todos los metales. Al final el acorde entero resbala hacia abajo",
+   "acordes": [
+    [
+     "Emadd9",
+     2
+    ],
+    [
+     "G/D",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Fmaj7",
+     1
+    ],
+    [
+     "B7sus4",
+     0.5
+    ],
+    [
+     "B",
+     0.5
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       12,
+       2.5
+      ],
+      [
+       13,
+       0.5
+      ],
+      [
+       12,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       8,
+       1
+      ],
+      [
+       12,
+       3
+      ],
+      [
+       11,
+       1
+      ],
+      [
+       10,
+       2
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       14,
+       2
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       12,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 24,
+     "notas": [
+      [
+       "E5",
+       1
+      ],
+      [
+       "F5",
+       3
+      ],
+      [
+       "E5",
+       2
+      ],
+      [
+       "D#5",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Vacío",
+   "compases": 4,
+   "intensidad": 0.4,
+   "intensidad_fin": 0.3,
+   "sensacion": "El silencio de después",
+   "por_que": "Solo quedan el coro, la lluvia y una voz que se tuerce",
+   "acordes": [
+    [
+     "Cmaj7",
+     4
+    ]
+   ],
+   "capas": [
+    "pad"
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 2,
+     "dur": 13,
+     "puntos": [
+      [
+       0,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       13,
+       5
+      ]
+     ],
+     "extraneza": 0.45,
+     "octava": 0,
+     "volumen": 0.9
+    }
+   ]
+  },
+  {
+   "nombre": "Epitafio",
+   "compases": 10,
+   "intensidad": 0.26,
+   "intensidad_fin": 0.12,
+   "sensacion": "Su cuarto, igual que estaba",
+   "por_que": "El piano eléctrico recuerda el tema a trozos. Las últimas dos notas piden una tercera que no llega",
+   "acordes": [
+    [
+     "Emadd9",
+     2
+    ],
+    [
+     "G/D",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Em",
+     4
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 1,
+     "notas": [
+      [
+       5,
+       1.5
+      ],
+      [
+       6,
+       0.5
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 9,
+     "notas": [
+      [
+       8,
+       1
+      ],
+      [
+       10,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 18,
+     "notas": [
+      [
+       8,
+       5
+      ]
+     ]
+    },
+    {
+     "inicio": 27,
+     "notas": [
+      [
+       5,
+       2
+      ],
+      [
+       6,
+       7
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
