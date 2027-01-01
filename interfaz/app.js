@@ -52,20 +52,27 @@ function paisaje() {
 function cabezal() {
   const c = $('lienzo'); if (!fondo) return; const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.drawImage(fondo, 0, 0);
   const s = obra.secc[st.sel], W = c.width, a = s.t / obra.total * W, b = (s.t + s.largo) / obra.total * W; x.fillStyle = 'rgba(253,238,227,.09)'; x.fillRect(a, 0, b - a, c.height);
-  const pos = sonando === 'pieza' ? rep.pos() : st.cursor || 0; x.fillStyle = '#fdeee3'; x.fillRect(Math.min(1, pos / obra.seg) * (W - 3), 0, 3, c.height);
+  const pos = sonando === 'pieza' ? rep.pos() : dentro(st.cursor || 0); x.fillStyle = '#fdeee3'; x.fillRect(Math.min(1, pos / obra.seg) * (W - 3), 0, 3, c.height);
 }
 let mudo = -1;
 function marco() {
-  const t = sonando === 'pieza' ? Math.min(rep.pos(), obra.seg) : st.cursor || 0; $('reloj').textContent = `${min(t)} de ${min(obra.seg)}`; cabezal();
+  const t = sonando === 'pieza' ? Math.min(rep.pos(), obra.seg) : dentro(st.cursor || 0); $('reloj').textContent = `${min(t)} de ${min(obra.seg)}`; cabezal();
   const b = t / obra.spb, s = obra.secc.findLastIndex(s => b >= s.t), k = sonando === 'pieza' ? obra.lista.findLastIndex(l => b >= l.b) : -1; if (k !== mudo) { mudo = k; document.querySelectorAll('#acordes .ahora').forEach(e => e.classList.remove('ahora')); if (k >= 0) { const l = obra.lista[k], prim = obra.lista.findIndex(q => q.i === l.i), g = document.querySelector(`#acordes [data-s~="${s}"]`), li = g?.querySelectorAll('li'); li?.[(k - prim) % li.length]?.classList.add('ahora'); } }
   if (sonando === 'pieza') requestAnimationFrame(marco);
+}
+function medidor() {
+  const n = rep.nivel(); $('nivel').firstElementChild.style.transform = `scaleX(${lim((n + 50) / 46, 0, 1)})`;
+  if (rep.suena && sonando) { pico = Math.max(pico, n); if (++mudos === 40 && pico < -65) avisar('La página no consigue sacar sonido. Recárgala y pulsa Escuchar otra vez.'); setTimeout(medidor, 90); } else $('nivel').hidden = true;
 }
 
 // ---- escuchar ----
 const marcar = () => { $('tocar').textContent = sonando === 'pieza' ? 'Parar' : 'Escuchar'; document.querySelectorAll('[data-oir]').forEach(b => b.textContent = sonando === 'c' + b.dataset.oir ? 'Parar' : 'Escuchar'); };
-async function suena(o, quien, desde) { sonando = quien; marcar(); try { await rep.tocar(o, { desde, neutro: st.neutro }); } catch { sonando = null; marcar(); avisar('El navegador no me deja sacar sonido. Toca Escuchar otra vez.'); } }
-function tocarPieza(desde) { suena(obra, 'pieza', desde).then(marco); }
-function parar() { if (sonando === 'pieza') st.cursor = rep.pos(); rep.parar(); sonando = null; marcar(); marco(); }
+async function suena(o, quien, desde) { sonando = quien; mudos = 0; pico = -99; marcar(); try { await rep.tocar(o, { desde, neutro: st.neutro }); if (rep.suena && $('nivel').hidden) { $('nivel').hidden = false; medidor(); } } catch { sonando = null; marcar(); avisar('El navegador no me deja sacar sonido. Toca Escuchar otra vez.'); } }
+const dentro = t => t > 0 && t < obra.seg - 1 ? t : 0; // nunca empezar pasado el final
+function tocarPieza(desde) { mudos = 0; pico = -99; suena(obra, 'pieza', dentro(desde)).then(marco); }
+let pico = -99, mudos = 0;
+function parar() { if (sonando === 'pieza') st.cursor = dentro(rep.pos()); rep.parar(); sonando = null; marcar(); marco(); }
+rep.alCortar = p => { if (sonando === 'pieza') st.cursor = dentro(p); sonando = null; marcar(); marco(); avisar('El equipo ha cortado el sonido. Pulsa Escuchar para seguir.'); };
 rep.alAcabar = () => { st.cursor = 0; sonando = null; marcar(); marco(); };
 $('tocar').onclick = () => sonando === 'pieza' ? parar() : tocarPieza(st.cursor || 0);
 $('lienzo').onclick = e => { const r = e.currentTarget.getBoundingClientRect(), u = lim((e.clientX - r.left) / r.width, 0, .999); st.cursor = u * obra.seg; st.sel = obra.secc.findLastIndex(s => u * obra.total >= s.t); if (sonando === 'pieza') tocarPieza(st.cursor); tramos(); detalle(); asas(); marco(); };

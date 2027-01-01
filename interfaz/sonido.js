@@ -98,17 +98,24 @@ function sucesos(o, neutro) {
   return L.sort((a, b) => a.t - b.t);
 }
 class Reproductor {
-  constructor() { this.ctx = null; this.g = null; this.alAcabar = null; }
+  constructor() { this.ctx = null; this.g = null; this.alAcabar = null; this.alCortar = null; }
+  // Un contexto nuevo cada vez: así se recupera si cambian los auriculares o el sistema corta el sonido.
   async tocar(o, { desde = 0, neutro = false } = {}) {
-    this.parar(); try { navigator.audioSession.type = 'playback'; } catch { } this.ctx ||= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); const turno = this.turno = {}; await this.ctx.resume(); if (this.turno !== turno) return;
-    const g = this.g = grafo(this.ctx, neutro), L = sucesos(o, neutro), t0 = this.t0 = this.ctx.currentTime + .15 - desde; this.fin = o.seg; let k = 0;
+    this.parar(); try { navigator.audioSession.type = 'playback'; } catch { }
+    const ctx = this.ctx = new (globalThis.AudioContext || globalThis.webkitAudioContext)(), turno = this.turno = {};
+    await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 2000))]); if (this.turno !== turno) return;
+    if (ctx.state !== 'running') { this.parar(); throw new Error('sin sonido'); }
+    const g = this.g = grafo(ctx, neutro), L = sucesos(o, neutro), t0 = this.t0 = ctx.currentTime + .15 - desde; let k = 0;
+    this.oido = ctx.createAnalyser(); this.oido.fftSize = 2048; g.fin.connect(this.oido); this.muestra = new Float32Array(2048);
     while (k < L.length && L[k].t < desde) { const e = L[k++], falta = e.t + e.d - desde; if (falta > .25 && e.d > .21) e.f(g, t0 + desde, falta, desde - e.t); }
-    const paso = () => { const h = this.ctx.currentTime - t0 + 1.2; while (k < L.length && L[k].t < h) { const e = L[k++]; e.f(g, Math.max(t0 + e.t, this.ctx.currentTime), e.d, 0); } if (this.pos() >= o.seg + 2.5) { this.parar(); this.alAcabar?.(); } };
+    const paso = () => { const h = ctx.currentTime - t0 + 1.2; while (k < L.length && L[k].t < h) { const e = L[k++]; e.f(g, Math.max(t0 + e.t, ctx.currentTime), e.d, 0); } if (this.pos() >= o.seg + 2.5) { this.parar(); this.alAcabar?.(); } };
     paso(); this.reloj = setInterval(paso, 150);
+    ctx.onstatechange = () => { if (this.turno !== turno || ctx.state === 'running') return; ctx.resume().catch(() => { }); setTimeout(() => { if (this.turno === turno && ctx.state !== 'running') { const p = this.pos(); this.parar(); this.alCortar?.(p); } }, 1200); };
   }
   pos() { return this.g ? Math.max(0, this.ctx.currentTime - this.t0) : 0; }
+  nivel() { if (!this.g) return -99; this.oido.getFloatTimeDomainData(this.muestra); let s = 0; for (const x of this.muestra) s += x * x; return 10 * Math.log10(s / this.muestra.length + 1e-10); }
   get suena() { return !!this.g; }
-  parar() { this.turno = null; clearInterval(this.reloj); const g = this.g; this.g = null; if (g) { g.fin.gain.setTargetAtTime(0, this.ctx.currentTime, .04); setTimeout(() => g.fin.disconnect(), 400); } }
+  parar() { this.turno = null; clearInterval(this.reloj); const g = this.g, c = this.ctx; this.g = this.ctx = null; if (!c) return; c.onstatechange = null; if (g) g.fin.gain.setTargetAtTime(0, c.currentTime, .04); setTimeout(() => c.close().catch(() => { }), g ? 400 : 0); }
 }
 async function renderizar(o, { neutro = false, sr = 44100, avance } = {}) {
   const dur = o.seg + 4, ctx = new OfflineAudioContext(2, Math.ceil(dur * sr), sr), g = grafo(ctx, neutro), L = sucesos(o, neutro); let k = 0;
