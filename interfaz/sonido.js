@@ -117,6 +117,22 @@ class Reproductor {
   get suena() { return !!this.g; }
   parar() { this.turno = null; clearInterval(this.reloj); const g = this.g, c = this.ctx; this.g = this.ctx = null; if (!c) return; c.onstatechange = null; if (g) g.fin.gain.setTargetAtTime(0, c.currentTime, .04); setTimeout(() => c.close().catch(() => { }), g ? 400 : 0); }
 }
+// Toca un archivo de audio si lo hay (suena en cualquier aparato) y, si no, genera el sonido en directo.
+class Lector {
+  constructor(principal) { this.vivo = new Reproductor(); this.caja = principal; this.otra = new Audio(); this.el = null; this.vivo.alAcabar = () => this.alAcabar?.(); this.vivo.alCortar = p => this.alCortar?.(p);
+    for (const e of [this.caja, this.otra]) { e.addEventListener('ended', () => { if (this.el === e) { this.el = null; this.alAcabar?.(); } }); e.addEventListener('pause', () => { if (this.el === e && e.paused && !e.ended) this.alPausar?.(); }); } }
+  async tocar(o, op = {}) {
+    this.parar(); if (!op.url) return this.vivo.tocar(o, op);
+    const e = this.el = op.principal ? this.caja : this.otra; if (e.getAttribute('src') !== op.url) e.src = op.url;
+    try { if (Math.abs(e.currentTime - op.desde) > .05) e.currentTime = op.desde; } catch { }
+    try { await e.play(); } catch (x) { if (this.el !== e || x.name === 'AbortError') return; this.el = null; return this.vivo.tocar(o, op); }
+  }
+  pos() { return this.el ? this.el.currentTime : this.vivo.pos(); }
+  get suena() { return !!this.el || this.vivo.suena; }
+  get directo() { return !this.el && this.vivo.suena; }
+  nivel() { return this.vivo.nivel(); }
+  parar() { const e = this.el; this.el = null; e?.pause(); this.vivo.parar(); }
+}
 async function renderizar(o, { neutro = false, sr = 44100, avance } = {}) {
   const dur = o.seg + 4, ctx = new OfflineAudioContext(2, Math.ceil(dur * sr), sr), g = grafo(ctx, neutro), L = sucesos(o, neutro); let k = 0;
   const hasta = h => { while (k < L.length && L[k].t < h) { const e = L[k++]; e.f(g, e.t, e.d, 0); } };
@@ -129,5 +145,5 @@ function wav(b) {
   s(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, b.sampleRate, true); v.setUint32(28, b.sampleRate * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 4, true);
   for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, L[i] * k, true); v.setInt16(46 + i * 4, R[i] * k, true); } return new Uint8Array(v.buffer);
 }
-globalThis.Sonido = { Reproductor, renderizar, wav };
+globalThis.Sonido = { Reproductor, Lector, renderizar, wav };
 }

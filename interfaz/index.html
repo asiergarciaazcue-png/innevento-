@@ -22,6 +22,7 @@
     <div id="paisaje"><canvas id="lienzo" aria-hidden="true"></canvas><div id="asas"></div></div>
     <div id="tramos" role="group" aria-label="Secciones"></div>
     <div class="transporte"><button type="button" class="fuerte" id="tocar">Escuchar</button><output id="reloj">0:00</output><span id="nivel" hidden title="Sonido que está saliendo"><i></i></span><button type="button" id="deshacer">Deshacer</button><button type="button" id="rehacer">Rehacer</button></div>
+    <div id="archivo"><audio id="pista" controls preload="auto" hidden></audio><p id="estado"></p><button type="button" id="preparar" hidden>Preparar audio</button></div>
     <div id="detalle"></div>
   </div>
 </section>
@@ -50,7 +51,7 @@
 <section id="llevar" class="banda">
   <h2>Llevárselo</h2>
   <div class="salidas">
-    <div><h3>WAV para escuchar ya</h3><p>El boceto que suena aquí, en un .zip con el archivo WAV dentro. Tarda uno o dos minutos.</p><button type="button" class="fuerte" id="wav">Descargar WAV</button></div>
+    <div><h3>Audio para escuchar ya</h3><p>La pieza que tienes en la mesa, en un .zip. Si el audio aún no está listo, tarda uno o dos minutos. Las piezas de ejemplo van en MP3.</p><button type="button" class="fuerte" id="wav">Descargar audio</button></div>
     <div><h3>WAV final con la skill</h3><p>La skill genera el WAV con el sonido completo y el mastering. Copia el encargo y pégalo en una conversación con la skill activada.</p><button type="button" class="fuerte" id="encargo">Copiar encargo</button></div>
     <div><h3>Suno</h3><p>Estilo, exclusiones y estructura, en inglés y sin nombres de artistas.</p><button type="button" class="fuerte" id="suno">Copiar para Suno</button></div>
     <div><h3>Ableton</h3><p>MIDI por pistas, partitura, ficha y texto para Suno en un .zip.</p><button type="button" id="bajar">Descargar MIDI</button></div>

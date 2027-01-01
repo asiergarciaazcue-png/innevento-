@@ -1,5 +1,5 @@
 {
-const $ = id => document.getElementById(id), M = Musica, T = Taller, rep = new Sonido.Reproductor();
+const $ = id => document.getElementById(id), M = Musica, T = Taller, rep = new Sonido.Lector($('pista'));
 const el = (tag, at = {}, ...hijos) => { const e = document.createElement(tag); for (const k in at) k.startsWith('on') ? e.addEventListener(k.slice(2), at[k]) : k in e && k !== 'list' ? e[k] = at[k] : e.setAttribute(k, at[k]); e.append(...hijos.filter(h => h != null)); return e; };
 const CAPA = { bajo: ['Bajo', '#64191a'], pad: ['Colchón', '#98291f'], pulso: ['Pulso', '#c9452f'], arpegio: ['Arpegio', '#e8764a'], contra: ['Segunda voz', '#f2aa80'], percusion: ['Percusión', '#fbdfc9'], melodia: ['Melodía', '#bdeaf0'], flux: ['Flux', '#7fa9b6'] };
 const MASA = ['bajo', 'pad', 'pulso', 'arpegio', 'contra', 'percusion'];
@@ -62,12 +62,40 @@ function marco() {
 }
 function medidor() {
   const n = rep.nivel(); $('nivel').firstElementChild.style.transform = `scaleX(${lim((n + 50) / 46, 0, 1)})`;
-  if (rep.suena && sonando) { pico = Math.max(pico, n); if (++mudos === 40 && pico < -65) avisar('La página no consigue sacar sonido. Recárgala y pulsa Escuchar otra vez.'); setTimeout(medidor, 90); } else $('nivel').hidden = true;
+  if (rep.directo && sonando) { pico = Math.max(pico, n); if (++mudos === 40 && pico < -65) avisar('El sonido en directo no sale en este navegador. Pulsa Preparar audio y tendrás un archivo normal.'); setTimeout(medidor, 90); } else $('nivel').hidden = true;
 }
+
+// ---- audio en archivo ----
+// Clave: pieza y sonido. Los ejemplos vienen hechos con el motor completo de la skill.
+const clave = (p, neutro = st.neutro) => (neutro ? 'n' : 'c') + JSON.stringify(p), hechos = new Map(), cola = [];
+[[EJEMPLOS.muralla, 'muralla'], ...EJEMPLOS.caminos.map((c, i) => [c.partitura, 'camino_' + 'abc'[i]])].forEach(([p, n]) => hechos.set('c' + JSON.stringify(p), { url: `audio/${n}.mp3` }));
+// los trae enteros para poder saltar a cualquier punto
+for (const h of hechos.values()) fetch(h.url).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { const antes = h.url; h.url = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); if (!rep.el || rep.el.getAttribute('src') !== antes) estado(); }).catch(() => { });
+let haciendo = null;
+function preparar(p, avisa) {
+  const k = clave(p), ya = hechos.get(k); if (ya) return Promise.resolve(ya); const en = [haciendo, ...cola].find(t => t?.k === k); if (en) return en.promesa;
+  const t = { k, p, neutro: st.neutro, parte: 0 }; t.promesa = new Promise((ok, mal) => { t.ok = ok; t.mal = mal; }); t.promesa.catch(() => { }); avisa ? cola.unshift(t) : cola.push(t); seguir(); return t.promesa;
+}
+async function seguir() {
+  if (haciendo || !cola.length) return; const t = haciendo = cola.shift(); estado();
+  try {
+    const w = Sonido.wav(await Sonido.renderizar(M.construir(t.p), { neutro: t.neutro, avance: x => { t.parte = x; estado(); } })), h = { wav: w, url: URL.createObjectURL(new Blob([w], { type: 'audio/wav' })) };
+    hechos.set(t.k, h); const propios = [...hechos].filter(([, v]) => v.wav); if (propios.length > 6) { const [k, v] = propios[0]; if (rep.el?.getAttribute('src') !== v.url && k !== clave(pieza())) { URL.revokeObjectURL(v.url); hechos.delete(k); } } t.ok(h);
+  } catch (e) { t.mal(e); }
+  haciendo = null; estado(); seguir();
+}
+function estado() {
+  const k = clave(pieza()), h = hechos.get(k), t = haciendo?.k === k ? haciendo : null, c = $('pista'); $('preparar').hidden = !!h || !!t || cola.some(x => x.k === k); c.hidden = !h;
+  if (h && c.getAttribute('src') !== h.url && !(rep.el === c)) c.src = h.url;
+  $('estado').textContent = h ? 'Audio listo. Pulsa Escuchar o usa este reproductor.' : t ? `Preparando el audio, ${Math.round(t.parte * 100)} %. Mientras, Escuchar toca un boceto en directo.` : cola.some(x => x.k === k) ? 'El audio se prepara en cuanto terminen los caminos. Mientras, Escuchar toca un boceto en directo.' : 'Escuchar toca un boceto en directo. Si no lo oyes, pulsa Preparar audio y tendrás un archivo normal.';
+}
+$('preparar').onclick = () => preparar(pieza(), true).then(() => avisar('El audio está listo. Pulsa Escuchar.'), () => avisar('No he podido preparar el audio en este navegador.'));
+$('pista').addEventListener('play', () => { if (rep.el === $('pista')) return; const t = $('pista').currentTime; rep.parar(); rep.el = $('pista'); sonando = 'pieza'; st.cursor = t; marcar(); marco(); });
+rep.alPausar = () => { if (sonando) parar(); };
 
 // ---- escuchar ----
 const marcar = () => { $('tocar').textContent = sonando === 'pieza' ? 'Parar' : 'Escuchar'; document.querySelectorAll('[data-oir]').forEach(b => b.textContent = sonando === 'c' + b.dataset.oir ? 'Parar' : 'Escuchar'); };
-async function suena(o, quien, desde) { sonando = quien; mudos = 0; pico = -99; marcar(); try { await rep.tocar(o, { desde, neutro: st.neutro }); if (rep.suena && $('nivel').hidden) { $('nivel').hidden = false; medidor(); } } catch { sonando = null; marcar(); avisar('El navegador no me deja sacar sonido. Toca Escuchar otra vez.'); } }
+async function suena(o, quien, desde) { sonando = quien; mudos = 0; pico = -99; marcar(); try { const p = quien === 'pieza' ? pieza() : st.caminos[quien.slice(1)].partitura; await rep.tocar(o, { desde, neutro: st.neutro, url: hechos.get(clave(p))?.url, principal: quien === 'pieza' }); if (rep.directo && $('nivel').hidden) { $('nivel').hidden = false; medidor(); } } catch { sonando = null; marcar(); avisar('El navegador no me deja sacar sonido. Toca Escuchar otra vez.'); } }
 const dentro = t => t > 0 && t < obra.seg - 1 ? t : 0; // nunca empezar pasado el final
 function tocarPieza(desde) { mudos = 0; pico = -99; suena(obra, 'pieza', dentro(desde)).then(marco); }
 let pico = -99, mudos = 0;
@@ -76,13 +104,13 @@ rep.alCortar = p => { if (sonando === 'pieza') st.cursor = dentro(p); sonando = 
 rep.alAcabar = () => { st.cursor = 0; sonando = null; marcar(); marco(); };
 $('tocar').onclick = () => sonando === 'pieza' ? parar() : tocarPieza(st.cursor || 0);
 $('lienzo').onclick = e => { const r = e.currentTarget.getBoundingClientRect(), u = lim((e.clientX - r.left) / r.width, 0, .999); st.cursor = u * obra.seg; st.sel = obra.secc.findLastIndex(s => u * obra.total >= s.t); if (sonando === 'pieza') tocarPieza(st.cursor); tramos(); detalle(); asas(); marco(); };
-for (const [id, v] of [['s-cs80', false], ['s-neutro', true]]) $(id).onclick = () => { st.neutro = v; sonidos(); if (sonando === 'pieza') tocarPieza(rep.pos()); recordar(); };
+for (const [id, v] of [['s-cs80', false], ['s-neutro', true]]) $(id).onclick = () => { st.neutro = v; sonidos(); estado(); if (sonando === 'pieza') tocarPieza(rep.pos()); recordar(); };
 const sonidos = () => { $('s-cs80').setAttribute('aria-pressed', !st.neutro); $('s-neutro').setAttribute('aria-pressed', st.neutro); };
 
 // ---- mesa ----
 function pintar() {
   const p = pieza(); $('titulo').textContent = p.titulo; $('datos').textContent = `${M.esp(p.tonica)} ${MODO_ES(p.modo)}, ${p.bpm} pulsos por minuto, ${min(obra.seg)}${p.intencion ? '. ' + p.intencion : ''}`;
-  $('deshacer').disabled = !st.pos; $('rehacer').disabled = st.pos >= st.hist.length - 1; sonidos(); paisaje(); tramos(); asas(); detalle(); musico(); versiones(); arcos(); marco();
+  $('deshacer').disabled = !st.pos; $('rehacer').disabled = st.pos >= st.hist.length - 1; sonidos(); paisaje(); tramos(); asas(); detalle(); musico(); versiones(); arcos(); estado(); marco();
 }
 function tramos() { $('tramos').replaceChildren(...obra.secc.map((s, i) => el('button', { type: 'button', title: s.nom, 'aria-pressed': String(i === st.sel), 'aria-label': s.nom, style: `flex-grow:${s.largo}`, onclick: () => { st.sel = i; st.cursor = s.t * obra.spb; if (sonando === 'pieza') tocarPieza(st.cursor); tramos(); detalle(); asas(); marco(); } }, s.nom))); }
 function mover(i, d) { const q = copia(pieza()), s = q.secciones[i], a = s.intensidad ?? .5, b = s.intensidad_fin ?? a, e = lim(d, -Math.min(a, b), 1 - Math.max(a, b)); s.intensidad = +(a + e).toFixed(2); if (s.intensidad_fin != null) s.intensidad_fin = +(b + e).toFixed(2); return q; }
@@ -157,7 +185,7 @@ Responde solo con un array JSON de tres objetos {"nombre": título corto y concr
     b.disabled = false;
   }
   if (!caminos) { caminos = recetas(3); for (const c of caminos) c.partitura.intencion = st.texto; origen = 'Recetas de la página, elegidas por el punto del mapa y los matices. Sin Claude no puedo leer tu texto.'; }
-  if (sonando?.startsWith('c')) parar(); st.caminos = caminos; st.origen = origen; verCaminos(); recordar(); $('caminos').scrollIntoView();
+  if (sonando?.startsWith('c')) parar(); st.caminos = caminos; st.origen = origen; caminos.forEach(c => preparar(c.partitura)); verCaminos(); recordar(); $('caminos').scrollIntoView();
 };
 const FORMATO_Y = T.FORMATO;
 function sinClaude() { sample = null; $('retocar').hidden = true; document.querySelector('a[href="#retocar"]').hidden = true; }
@@ -173,7 +201,7 @@ function verCaminos() {
   $('origen').textContent = st.origen;
   $('lista').replaceChildren(...st.caminos.map((c, i) => el('article', {}, dibujo(c.partitura, i), el('div', {}, el('h3', {}, c.nombre), el('p', {}, c.siente), el('p', {}, c.produce), el('p', { className: 'riesgo' }, 'Riesgo: ' + c.riesgo), el('div', { className: 'fila' },
     el('button', { type: 'button', 'data-oir': i, onclick: () => { if (sonando === 'c' + i) return parar(); parar(); suena(M.construir(c.partitura), 'c' + i, 0); } }, 'Escuchar'),
-    el('button', { type: 'button', className: 'fuerte', onclick: () => intento(() => { parar(); st.cursor = 0; st.sel = 0; aplicar(T.desarrollar(c.partitura, st.arco, st.minutos, st.sinperc), `${c.nombre}, desarrollada`, c.partitura); $('mesa').scrollIntoView(); }) }, 'Desarrollar')))))); marcar();
+    el('button', { type: 'button', className: 'fuerte', onclick: () => intento(() => { parar(); st.cursor = 0; st.sel = 0; aplicar(T.desarrollar(c.partitura, st.arco, st.minutos, st.sinperc), `${c.nombre}, desarrollada`, c.partitura); preparar(pieza(), true); $('mesa').scrollIntoView(); }) }, 'Desarrollar')))))); marcar();
 }
 function arcos() {
   const foco = document.activeElement?.id;
@@ -232,10 +260,10 @@ async function bajar(b, soloAudio) {
   const t = b.textContent; b.disabled = true;
   try {
     const p = pieza(), n = nomArch(), f = soloAudio ? [] : [{ nombre: n + '.mid', datos: M.midi(p, obra) }, { nombre: n + '.json', datos: JSON.stringify(p, null, 1) }, { nombre: 'ficha.md', datos: ficha() }, { nombre: 'suno.txt', datos: T.suno(p, st.neutro) }];
-    if (soloAudio) { b.textContent = 'Generando audio'; f.push({ nombre: n + '_boceto.wav', datos: Sonido.wav(await Sonido.renderizar(obra, { neutro: st.neutro, avance: x => b.textContent = `Generando audio, ${Math.round(x * 100)} %` })) }); }
+    if (soloAudio) { b.textContent = 'Generando audio'; const r = setInterval(() => { if (haciendo) b.textContent = `Generando audio, ${Math.round(haciendo.parte * 100)} %`; }, 300); try { const h = await preparar(p, true); f.push(h.wav ? { nombre: n + '.wav', datos: h.wav } : { nombre: n + '.mp3', datos: new Uint8Array(await (await fetch(h.url)).arrayBuffer()) }); } finally { clearInterval(r); } }
     const z = M.zip(f); b.textContent = 'Guardando';
     if (downloads) await downloads.save({ filename: n + (soloAudio ? '_wav' : '') + '.zip', data: z }); else { const a = el('a', { href: URL.createObjectURL(z), download: n + (soloAudio ? '_wav' : '') + '.zip' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); }
-    avisar(soloAudio ? 'Guardado. Abre el .zip y dentro tienes el WAV.' : 'Paquete guardado.');
+    avisar(soloAudio ? 'Guardado. Abre el .zip y dentro tienes el audio.' : 'Paquete guardado.');
   } catch (x) { if (x.code !== 'declined') avisar(x.code === 'rate_limited' ? 'Ya hay una descarga esperando respuesta.' : 'Aquí no puedo guardar archivos. Abre la página en un navegador, o usa Copiar encargo, que lleva la partitura entera.'); }
   b.disabled = false; b.textContent = t;
 }
@@ -254,6 +282,9 @@ function memoria() {
 }
 $('f-dicc').onsubmit = async e => { e.preventDefault(); const a = $('palabra'), b = $('significa'); if (!a.value.trim() || !b.value.trim()) return avisar('Faltan la palabra o lo que significa.'); try { const ya = diccionario.find(d => cinta(d.palabra).toLowerCase() === a.value.trim().toLowerCase()); await guardar('diccionario', { id: ya?.id || nuevoId(), palabra: a.value.trim(), significa: b.value.trim() }); a.value = b.value = ''; a.focus(); } catch { avisar('No he podido guardarlo. Puede que no tengas permiso para editar.'); } };
 $('guardar').onclick = async () => { try { await guardar('piezas', { id: nuevoId(), titulo: pieza().titulo, fecha: Date.now(), partitura: JSON.stringify(pieza()) }); avisar('Pieza guardada.'); } catch { avisar('No he podido guardarla. Puede que no tengas permiso para editar.'); } };
+
+// los marcos que no admiten envíos de formulario no avisan: se atienden el botón y la tecla Intro
+for (const f of document.querySelectorAll('form')) { const va = e => { e.preventDefault(); f.onsubmit(e); }, b = f.querySelector('.fuerte'); b.type = 'button'; b.onclick = va; f.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') va(e); })); }
 
 // ---- arranque ----
 function empezar(previo) {
