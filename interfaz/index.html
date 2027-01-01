@@ -50,9 +50,10 @@
 <section id="llevar" class="banda">
   <h2>Llevárselo</h2>
   <div class="salidas">
-    <div><h3>Paquete para Ableton</h3><p>MIDI por pistas, partitura, ficha y texto para Suno en un .zip.</p><label class="marca"><input type="checkbox" id="conaudio"> Incluir el audio del boceto (tarda un poco)</label><button type="button" class="fuerte" id="bajar">Descargar paquete</button></div>
-    <div><h3>Maqueta y máster</h3><p>La skill genera el sonido completo, las pistas de audio y el mastering. Copia el encargo y pégalo en una conversación con la skill activada.</p><button type="button" class="fuerte" id="encargo">Copiar encargo</button></div>
+    <div><h3>WAV para escuchar ya</h3><p>El boceto que suena aquí, en un .zip con el archivo WAV dentro. Tarda hasta un minuto.</p><button type="button" class="fuerte" id="wav">Descargar WAV</button></div>
+    <div><h3>WAV final con la skill</h3><p>La skill genera el WAV con el sonido completo y el mastering. Copia el encargo y pégalo en una conversación con la skill activada.</p><button type="button" class="fuerte" id="encargo">Copiar encargo</button></div>
     <div><h3>Suno</h3><p>Estilo, exclusiones y estructura, en inglés y sin nombres de artistas.</p><button type="button" class="fuerte" id="suno">Copiar para Suno</button></div>
+    <div><h3>Ableton</h3><p>MIDI por pistas, partitura, ficha y texto para Suno en un .zip.</p><button type="button" id="bajar">Descargar MIDI</button></div>
   </div>
   <details id="manual"><summary>Ver el texto copiado</summary><textarea id="copiado" readonly rows="8" aria-label="Último texto copiado"></textarea></details>
   <details><summary>Abrir una partitura de la skill</summary><label for="pegar">Pega el contenido del archivo .json</label><textarea id="pegar" rows="5"></textarea><button type="button" id="abrir">Abrir</button></details>
