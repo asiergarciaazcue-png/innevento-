@@ -1,0 +1,1305 @@
+{
+ "titulo": "Muralla",
+ "intencion": "Arco de post-rock sin percusión: crecer hasta una muralla de sonido y volver a bajar",
+ "tonica": "F#",
+ "modo": "menor",
+ "bpm": 72,
+ "octava_melodia": 3,
+ "octava_contra": 3,
+ "secciones": [
+  {
+   "nombre": "Niebla",
+   "compases": 8,
+   "intensidad": 0.12,
+   "sensacion": "No hay nada todavía, solo aire",
+   "por_que": "Un acorde quieto y el Flux deslizándose sin afinación fija: no hay suelo",
+   "acordes": [
+    [
+     "F#sus2",
+     8
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo"
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 4,
+     "dur": 20,
+     "puntos": [
+      [
+       0,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       13,
+       7
+      ],
+      [
+       20,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "La primera voz",
+   "compases": 8,
+   "intensidad": 0.2,
+   "sensacion": "Alguien empieza a hablar, solo",
+   "por_que": "El motivo de la V2, con el filtro casi cerrado y mucho silencio alrededor",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Eadd9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    }
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 22,
+     "dur": 9,
+     "puntos": [
+      [
+       0,
+       7
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       9,
+       4
+      ]
+     ],
+     "extraneza": 0.3
+    }
+   ]
+  },
+  {
+   "nombre": "Tejido",
+   "compases": 16,
+   "intensidad": 0.28,
+   "sensacion": "Algo se pone en marcha",
+   "por_que": "Los mismos cuatro acordes en bucle: la repetición hipnotiza y cada vuelta suma una capa. El arpegio da pulso sin percusión",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Eadd9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio",
+    "melodia",
+    "contra"
+   ],
+   "arpegio": {
+    "orden": [
+     0,
+     2,
+     1,
+     3,
+     2,
+     1
+    ],
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "inicio": 32,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       7,
+       4
+      ]
+     ]
+    }
+   ],
+   "contra": [
+    {
+     "inicio": 32,
+     "notas": [
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ]
+    }
+   ],
+   "intensidad_fin": 0.4,
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 33,
+     "dur": 12,
+     "puntos": [
+      [
+       0,
+       3
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       5.2,
+       2
+      ],
+      [
+       12,
+       4
+      ]
+     ],
+     "octava": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Primera ola",
+   "compases": 8,
+   "intensidad": 0.48,
+   "sensacion": "Parece que va a llegar",
+   "por_que": "Entra el trémolo y se abre el filtro. Es una cima falsa: enseña la montaña, pero no la da",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Eadd9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio",
+    "pulso",
+    "melodia",
+    "contra"
+   ],
+   "pulso": {
+    "paso": 0.25,
+    "octava": 1
+   },
+   "arpegio": {
+    "orden": [
+     0,
+     2,
+     1,
+     3,
+     2,
+     1
+    ],
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       7,
+       4
+      ]
+     ]
+    }
+   ],
+   "contra": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       4,
+       8
+      ]
+     ]
+    }
+   ],
+   "intensidad_fin": 0.6
+  },
+  {
+   "nombre": "Repliegue",
+   "compases": 8,
+   "intensidad": 0.22,
+   "sensacion": "Se vacía; duda",
+   "por_que": "Cambian los acordes por primera vez y desaparece el pulso. Sin este valle, la muralla parecería más pequeña",
+   "acordes": [
+    [
+     "Bm9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "F#m/C#",
+     2
+    ],
+    [
+     "C#7sus4",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       6,
+       2
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       1
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    }
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 6,
+     "dur": 8,
+     "puntos": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2.2,
+       2
+      ],
+      [
+       8,
+       0
+      ]
+     ],
+     "extraneza": 0.55
+    },
+    {
+     "tipo": "voz",
+     "inicio": 22,
+     "dur": 10,
+     "puntos": [
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3.3,
+       2
+      ],
+      [
+       10,
+       7
+      ]
+     ],
+     "extraneza": 0.8
+    },
+    {
+     "tipo": "metal",
+     "inicio": 16,
+     "dur": 16,
+     "nota": 1,
+     "volumen": 0.5
+    }
+   ]
+  },
+  {
+   "nombre": "Ascenso",
+   "compases": 16,
+   "intensidad": 0.36,
+   "sensacion": "Subir sin ver la cima",
+   "por_que": "El bajo se clava en Fa# aunque cambien los acordes, así que todo empuja y nada avanza. El motivo se trocea y sube un escalón cada dos compases",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Esus4",
+     2
+    ]
+   ],
+   "bajo_pedal": "F#",
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio",
+    "pulso",
+    "melodia",
+    "contra"
+   ],
+   "pulso": {
+    "paso": 0.25,
+    "octava": 1
+   },
+   "arpegio": {
+    "orden": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 32,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 0
+    },
+    {
+     "inicio": 36,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 0
+    },
+    {
+     "inicio": 40,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 1
+    },
+    {
+     "inicio": 44,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 1
+    },
+    {
+     "inicio": 48,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 2
+    },
+    {
+     "inicio": 52,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 2
+    },
+    {
+     "inicio": 56,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       2
+      ]
+     ],
+     "transponer": 3
+    }
+   ],
+   "contra": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       7,
+       6
+      ]
+     ]
+    }
+   ],
+   "intensidad_fin": 0.84,
+   "vacio_final": 2,
+   "flux": [
+    {
+     "tipo": "metal",
+     "inicio": 40,
+     "dur": 22,
+     "nota": 1
+    }
+   ]
+  },
+  {
+   "nombre": "Muralla",
+   "compases": 16,
+   "intensidad": 0.96,
+   "sensacion": "Todo a la vez: desborda",
+   "por_que": "Se suelta el bajo retenido y el tema vuelve una octava más arriba. No hay acordes nuevos: lo que cambia es la masa. En la segunda vuelta sube a la nota más aguda de la pieza",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Eadd9",
+     2
+    ],
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "A/C#",
+     2
+    ],
+    [
+     "Eadd9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "arpegio",
+    "pulso",
+    "melodia",
+    "contra"
+   ],
+   "pulso": {
+    "paso": 0.25,
+    "octava": 1
+   },
+   "arpegio": {
+    "orden": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "paso": 0.5
+   },
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       7,
+       2
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       7,
+       6
+      ]
+     ],
+     "octava": 1
+    },
+    {
+     "inicio": 32,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       9,
+       4
+      ],
+      [
+       7,
+       4
+      ]
+     ],
+     "octava": 1
+    }
+   ],
+   "contra": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       8,
+       8
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       9,
+       8
+      ]
+     ]
+    }
+   ],
+   "intensidad_fin": 1,
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 8,
+     "dur": 52,
+     "puntos": [
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       6
+      ],
+      [
+       16,
+       6
+      ],
+      [
+       17,
+       7
+      ],
+      [
+       30,
+       5
+      ],
+      [
+       40,
+       8
+      ],
+      [
+       46,
+       9
+      ],
+      [
+       52,
+       7
+      ]
+     ],
+     "octava": 1,
+     "extraneza": 0.3
+    }
+   ]
+  },
+  {
+   "nombre": "Derrumbe",
+   "compases": 4,
+   "intensidad": 0.7,
+   "sensacion": "Cae por su propio peso",
+   "por_que": "Las capas se retiran de los agudos a los graves y el filtro se cierra: la muralla se aleja, no se corta",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       5,
+       7
+      ]
+     ],
+     "octava": 1
+    }
+   ],
+   "intensidad_fin": 0.3,
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 6,
+     "dur": 14,
+     "puntos": [
+      [
+       0,
+       8
+      ],
+      [
+       6,
+       5
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "volumen": 0.8
+    }
+   ]
+  },
+  {
+   "nombre": "Lo que queda",
+   "compases": 10,
+   "intensidad": 0.15,
+   "sensacion": "Silencio distinto al del principio",
+   "por_que": "Vuelve la primera voz, sola, y se apoya en Do# sobre un Re mayor: suena a paz, pero no a final. La última palabra la tiene el Flux",
+   "acordes": [
+    [
+     "F#madd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     2
+    ],
+    [
+     "Aadd9",
+     2
+    ],
+    [
+     "Dmaj7",
+     4
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       7,
+       4
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 24,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       8
+      ]
+     ]
+    }
+   ],
+   "intensidad_fin": 0.1,
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 22,
+     "dur": 18,
+     "puntos": [
+      [
+       0,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       18,
+       1
+      ]
+     ],
+     "volumen": 0.8
+    }
+   ]
+  }
+ ]
+}

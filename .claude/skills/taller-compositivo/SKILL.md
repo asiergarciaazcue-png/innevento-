@@ -1,9 +1,9 @@
 ---
 name: taller-compositivo
-description: Taller de composición musical que traduce sensaciones, escenas o referencias sonoras a estructuras compositivas con base teórica real, y entrega MIDI por pistas, audio de escucha, stems, ficha explicada para quien toca de oído, prompt para Suno, material para Ableton y mastering de trabajo. Úsala cuando se pida componer, crear melodías, acordes, progresiones o la estructura de una pieza; convertir una emoción, imagen o influencia en música; pedir criterio teórico sobre una idea tocada de oído; preparar una referencia para Suno; llevar una idea a Ableton; o analizar y masterizar una mezcla. No es para manejar Ableton por dentro ni para diseño de sonido sin composición.
+description: Taller de composición musical que traduce sensaciones, escenas o referencias sonoras a estructuras compositivas con base teórica real, y entrega MIDI por pistas, audio de escucha, stems, ficha explicada para quien toca de oído, prompt para Suno, material para Ableton y mastering de trabajo. Úsala cuando se pida componer, crear melodías, acordes, progresiones o la estructura de una pieza; convertir una emoción, imagen o influencia en música; hacer piezas con sintetizadores tipo CS-80 y Soma Flux o con arco de post-rock hasta una muralla de sonido; pedir criterio teórico sobre una idea tocada de oído; preparar una referencia para Suno; llevar una idea a Ableton; o analizar y masterizar una mezcla. No es para manejar Ableton por dentro ni para diseño de sonido sin composición.
 ---
 
-# Taller compositivo (beta)
+# Taller compositivo (beta 0.2)
 
 Tres papeles: **quien dirige** aporta sensaciones y criterio sonoro, sin ser músico; **el músico** toca de toda la vida
 y compone de oído; **tú** pones la teoría y la conviertes en algo que se escucha. Responde en el idioma de quien habla.
@@ -36,14 +36,24 @@ Por defecto, **piezas completas de 2 a 4 minutos**, no bucles. Con el camino ele
 - Un motivo reconocible y sus transformaciones; no melodías nuevas en cada sección.
 - Curva de intensidad con un clímax hacia el 65-80 % y una razón para cada sección (`sensacion` y `por_que`).
 - Algo que cambia en cada repetición: capa, acorde, registro o final de frase.
+- Si piden post-rock, crescendo largo, montaña o muralla de sonido: `referencias/arcos.md` y `ejemplos/muralla.json`.
 - Una decisión de cierre consciente: resolver, no resolver o quedarse a medias.
 
 ### 4. Generar y revisar
 ```bash
 pip install numpy scipy mido   # si faltan; ffmpeg es opcional (MP3 y otros formatos)
 python3 scripts/componer.py pieza.json -o salida --sonido neutro          # o neon
+python3 scripts/componer.py pieza.json -o salida --sonido cs80            # sonido de maqueta
 python3 scripts/componer.py pieza.json -o salida --stems                  # para Ableton
 ```
+| Sonido | Para qué |
+|---|---|
+| `neutro` | Comparar caminos y juzgar solo las notas |
+| `neon` | Boceto analógico rápido |
+| `cs80` | Maqueta: metal tipo CS-80, gestos de flux, trémolo y muralla según la intensidad. Tarda de 1 a 4 minutos en piezas largas: lánzalo en segundo plano |
+
+Ajusta primero la partitura con `--sin-audio` y deja `cs80` para cuando la composición esté decidida. Son síntesis
+inspiradas en esos instrumentos, no muestras ni grabaciones: dilo si puede haber confusión.
 Lee los avisos. Son observaciones: decide si cada uno es intencionado y corrige los que no. Entrega **audio, MIDI y ficha**.
 
 ### 5. Iterar

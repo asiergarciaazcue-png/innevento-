@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Partitura JSON -> MIDI por pistas, audio de escucha, stems alineados y ficha doble (llana + técnica).
 
-    python3 componer.py pieza.json -o salida [--sonido neutro|neon] [--stems] [--sin-audio]
+    python3 componer.py pieza.json -o salida [--sonido neutro|neon|cs80] [--stems] [--sin-audio]
 
 El formato está en referencias/formato-partitura.md. Aquí no se decide nada musical: se ejecuta y se comprueba.
 """
@@ -16,7 +16,8 @@ from teoria import MODOS, Acorde, ErrorMusical, en_espanol, grado_a_midi, nota_p
 CAPAS = ("melodia", "contra", "pad", "bajo", "arpegio", "pulso", "percusion")
 PROGRAMA = {"melodia": 81, "contra": 48, "pad": 89, "bajo": 38, "arpegio": 4, "pulso": 4}  # General MIDI, base 0
 PERC = {"bombo": 36, "caja": 38, "hat": 42, "golpe": 41}
-CAMPOS = {"nombre", "compases", "intensidad", "acordes", "capas", "melodia", "contra", "arpegio", "pulso", "percusion", "sensacion", "por_que", "bajo_pedal"}
+CAMPOS = {"nombre", "compases", "intensidad", "acordes", "capas", "melodia", "contra", "arpegio", "pulso", "percusion", "sensacion", "por_que", "bajo_pedal",
+          "intensidad_fin", "vacio_final", "flux"}
 
 
 def desarrollar(ev, motivos, pieza, oct_base):
@@ -58,7 +59,31 @@ def desarrollar(ev, motivos, pieza, oct_base):
     return out
 
 
+def leer_flux(nom, s, t, largo, p):
+    """Gestos de la capa fría: fuera del MIDI porque se deslizan entre las notas."""
+    out = []
+    for e in s.get("flux", []):
+        malos = set(e) - {"tipo", "inicio", "dur", "puntos", "nota", "extraneza", "desafinado", "octava", "volumen"}
+        if malos:
+            raise ErrorMusical(f"{nom}: campos de flux desconocidos: {', '.join(sorted(malos))}")
+        if e.get("tipo") not in ("voz", "metal") or not e.get("dur", 0) > 0:
+            raise ErrorMusical(f"{nom}: cada gesto de flux necesita 'tipo' (voz o metal) y 'dur' en pulsos")
+        ini, midi = e.get("inicio", 0), lambda g: grado_a_midi(g, p["tonica"], p["modo"], 4 + e.get("octava", 0)) + e.get("desafinado", .35)
+        if not 0 <= ini < largo:
+            raise ErrorMusical(f"{nom}: un gesto de flux empieza fuera de la sección")
+        d = dict(tipo=e["tipo"], dur=float(e["dur"]), extraneza=float(np.clip(e.get("extraneza", .4), 0, 1)), volumen=float(e.get("volumen", 1)))
+        if e["tipo"] == "voz":
+            if not e.get("puntos") or any(b[0] <= a[0] for a, b in zip(e["puntos"], e["puntos"][1:])):
+                raise ErrorMusical(f"{nom}: la voz de flux necesita 'puntos' [[pulso, grado], …] en orden")
+            d["puntos"] = [(x, midi(g)) for x, g in e["puntos"]]
+        else:
+            d["nota"] = midi(e.get("nota", 1))
+        out.append((t + ini, d))
+    return out
+
+
 def construir(p):
+    p["_flux"] = []
     for k in ("titulo", "tonica", "modo", "bpm", "secciones"):
         if k not in p:
             raise ErrorMusical(f"Falta el campo '{k}'")
@@ -73,6 +98,11 @@ def construir(p):
             raise ErrorMusical(f"{nom}: campos desconocidos: {', '.join(sorted(set(s) - CAMPOS))}")
         largo, inten = s["compases"] * pc, float(s.get("intensidad", .5))
         prox = float(p["secciones"][i + 1].get("intensidad", inten)) if i + 1 < len(p["secciones"]) else inten * .7
+        if not 0 <= inten <= 1 or not 0 <= float(s.get("intensidad_fin", inten)) <= 1:
+            raise ErrorMusical(f"{nom}: la intensidad va de 0 a 1")
+        if not 0 <= s.get("vacio_final", 0) < largo:
+            raise ErrorMusical(f"{nom}: 'vacio_final' se mide en pulsos y debe caber en la sección")
+        p["_flux"] += leer_flux(nom, s, t, largo, p)
         capas = s.get("capas", ["pad", "bajo", "melodia"])
         malas = set(capas) - set(CAPAS)
         if malas:
@@ -85,7 +115,9 @@ def construir(p):
         ciclo = sum(d for _, d in s["acordes"]) * pc
         if ciclo <= 0 or abs(largo / ciclo - round(largo / ciclo)) > 1e-6:
             raise ErrorMusical(f"{nom}: los acordes suman {ciclo/pc:g} compases y la sección tiene {s['compases']}")
-        vel = lambda b, base=0: int(np.clip(38 + 72 * (inten + (prox - inten) * .5 * ((b - t) / largo) ** 2) + base, 20, 122))
+        fin_i = s.get("intensidad_fin")
+        curva = lambda u: inten + (fin_i - inten) * u if fin_i is not None else inten + (prox - inten) * .5 * u ** 2
+        vel = lambda b, base=0: int(np.clip(38 + 72 * curva((b - t) / largo) + base, 20, 122))
         acs, b = [], t
         while b < t + largo - 1e-6:
             for txt, d in s["acordes"]:
@@ -107,7 +139,8 @@ def construir(p):
                                       for k in range(int(round(d / paso)))]
             if "pulso" in capas:
                 paso = s.get("pulso", {}).get("paso", 1)
-                pistas["pulso"] += [(b + k * paso, paso * .6, m, vel(b, -16 + 6 * (k % 2 == 0))) for k in range(int(round(d / paso))) for m in v[:2]]
+                sube = 12 * s.get("pulso", {}).get("octava", 0)
+                pistas["pulso"] += [(b + k * paso, paso * .6, m + sube, vel(b, -16 + 6 * (k % 2 == 0))) for k in range(int(round(d / paso))) for m in v[:2]]
         for capa, octb in (("melodia", p.get("octava_melodia", 4)), ("contra", p.get("octava_contra", 3))):
             fin = -1.0
             for ev in sorted(s.get(capa, []), key=lambda e: e.get("inicio", 0)):
@@ -160,7 +193,7 @@ def revisar(pistas, secc, lista, p):
         for (b0, d0, a, _), (b1, _, b_, _) in zip(mel, mel[1:]):
             if abs(b_ - a) > 12 and b1 - b0 - d0 < 1:
                 av.append(f"Salto de {abs(b_-a)} semitonos ({donde(b1)}).")
-    ints = [i for *_, i, _ in secc]
+    ints = [x for *_, i, s in secc for x in (i, s.get("intensidad_fin", i))]
     if len(ints) > 2 and max(ints) - min(ints) < .3:
         av.append("La intensidad casi no varía entre secciones: riesgo de pieza plana.")
     return list(dict.fromkeys(av))
@@ -219,14 +252,14 @@ def ficha(p, pistas, secc, lista, avisos, total):
         if s.get("bajo_pedal"):
             L.append(f"\nEl bajo se queda fijo en **{en_espanol(s['bajo_pedal'])}** durante toda la sección.")
         L.append("")
-    L += ["## Para escuchar con atención", ""] + [f"- {a}" for a in avisos] + ["", "## Pistas", "", ", ".join(pistas), ""]
+    L += ["## Para escuchar con atención", ""] + [f"- {a}" for a in avisos] + ["", "## Pistas", "", ", ".join(pistas) + (" (y flux, solo en audio)" if p["_flux"] else ""), ""]
     return "\n".join(L)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("json"); ap.add_argument("-o", "--salida", default="salida")
-    ap.add_argument("--sonido", choices=("neutro", "neon"), default="neutro")
+    ap.add_argument("--sonido", choices=("neutro", "neon", "cs80"), default="neutro")
     ap.add_argument("--stems", action="store_true", help="un WAV por pista, alineados desde el compás 1")
     ap.add_argument("--sin-audio", action="store_true")
     a = ap.parse_args()
@@ -244,15 +277,22 @@ def main():
         from scipy.io import wavfile
         from sonido import SR, renderizar
         sp = 60 / p["bpm"]
-        st = renderizar({c: [(b * sp, d * sp, m, v) for b, d, m, v in n] for c, n in pistas.items()}, total * sp, a.sonido, p.get("reverb", 2.2))
-        mezcla = sum(st.values())
+        if a.sonido == "cs80":
+            from motor_cs80 import renderizar as cs80
+            mezcla, st = cs80(p, pistas, secc, lista, total)
+        else:
+            if p["_flux"]:
+                avisos.append(f"La pieza tiene gestos de flux, que solo suenan con --sonido cs80 (ahora: {a.sonido}).")
+            st = renderizar({c: [(b * sp, d * sp, m, v) for b, d, m, v in n] for c, n in pistas.items()}, total * sp, a.sonido, p.get("reverb", 2.2))
+            mezcla = sum(st.values())
         g = .8 / np.abs(mezcla).max()
         guardar = lambda f, x: wavfile.write(f, SR, (np.clip(x * g, -1, 1).T * 32767).astype(np.int16))
         guardar(out / f"{base}.wav", mezcla)
         if a.stems:
             (out / "stems").mkdir(exist_ok=True)
+            ganancia_stems = min(1, .9 / g / max(np.abs(x).max() for x in st.values())) if a.sonido == "cs80" else 1
             for c, x in st.items():
-                guardar(out / "stems" / f"{base}_{c}_{p['bpm']}bpm_{p['tonica'].replace('#', 's')}.wav", x)
+                guardar(out / "stems" / f"{base}_{c}_{p['bpm']}bpm_{p['tonica'].replace('#', 's')}.wav", x * ganancia_stems)
         if shutil.which("ffmpeg"):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out / f"{base}.wav", "-b:a", "256k", out / f"{base}.mp3"], check=True)
     print(f"{p['titulo']}: {reloj(total*60/p['bpm'])}, {sum(map(len, pistas.values()))} notas en {len(pistas)} pistas -> {out}/")
