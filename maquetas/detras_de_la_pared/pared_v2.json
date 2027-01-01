@@ -1,0 +1,711 @@
+{
+ "titulo": "Detrás de la pared v2",
+ "intencion": "Tragedia de la pérdida de un hijo",
+ "tonica": "E",
+ "modo": "frigio",
+ "bpm": 60,
+ "pulsos_compas": 4,
+ "octava_melodia": 4,
+ "octava_contra": 3,
+ "secciones": [
+  {
+   "nombre": "Ruido de fondo",
+   "compases": 8,
+   "intensidad": 0.12,
+   "intensidad_fin": 0.2,
+   "sensacion": "La casa, antes de la noticia",
+   "por_que": "Electrónica muy grave y una voz que no se sabe si es humana",
+   "acordes": [
+    [
+     "Em",
+     4
+    ],
+    [
+     "Fmaj7/E",
+     4
+    ]
+   ],
+   "bajo_pedal": "E",
+   "capas": [
+    "pad",
+    "bajo"
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 10,
+     "dur": 20,
+     "puntos": [
+      [
+       0,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ],
+      [
+       20,
+       1
+      ]
+     ],
+     "extraneza": 0.45,
+     "octava": 0,
+     "volumen": 0.8
+    }
+   ]
+  },
+  {
+   "nombre": "La voz",
+   "compases": 8,
+   "intensidad": 0.24,
+   "intensidad_fin": 0.28,
+   "sensacion": "Alguien habla solo",
+   "por_que": "El tema nace de las mismas tres notas de la versión 1, Mi-Fa-Mi, pero sigue adelante y canta",
+   "acordes": [
+    [
+     "Em",
+     2
+    ],
+    [
+     "Fmaj7/E",
+     2
+    ],
+    [
+     "Am9",
+     2
+    ],
+    [
+     "Cmaj7",
+     1
+    ],
+    [
+     "Em",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       1,
+       1.5
+      ],
+      [
+       2,
+       0.5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1.5
+      ],
+      [
+       6,
+       3.5
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       8,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 24,
+     "notas": [
+      [
+       6,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "octava": 0
+    }
+   ]
+  },
+  {
+   "nombre": "Otra voz la imita",
+   "compases": 8,
+   "intensidad": 0.32,
+   "intensidad_fin": 0.42,
+   "sensacion": "Parece él, pero no es",
+   "por_que": "El sintetizador repite el tema del saxo y el coro se desliza de un acorde a otro",
+   "acordes": [
+    [
+     "Em",
+     2
+    ],
+    [
+     "Fmaj7/E",
+     2
+    ],
+    [
+     "Am9",
+     2
+    ],
+    [
+     "Cmaj7",
+     1
+    ],
+    [
+     "Em",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       1,
+       1.5
+      ],
+      [
+       2,
+       0.5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1.5
+      ],
+      [
+       6,
+       3.5
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       8,
+       3
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       3
+      ]
+     ],
+     "octava": 0
+    },
+    {
+     "inicio": 24,
+     "notas": [
+      [
+       10,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Llamarlo",
+   "compases": 8,
+   "intensidad": 0.42,
+   "intensidad_fin": 0.78,
+   "vacio_final": 1.5,
+   "sensacion": "Insistir aunque no haya respuesta",
+   "por_que": "Cada llamada empieza más arriba y los acordes suben con ella",
+   "acordes": [
+    [
+     "Dm9",
+     2
+    ],
+    [
+     "Em7",
+     2
+    ],
+    [
+     "Fmaj7",
+     2
+    ],
+    [
+     "G6",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 1,
+     "notas": [
+      [
+       4,
+       1
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       4,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 9,
+     "notas": [
+      [
+       5,
+       1
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 17,
+     "notas": [
+      [
+       6,
+       1
+      ],
+      [
+       8,
+       1
+      ],
+      [
+       6,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 25,
+     "notas": [
+      [
+       7,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       3.5
+      ]
+     ]
+    }
+   ],
+   "flux": [
+    {
+     "tipo": "metal",
+     "inicio": 16,
+     "dur": 14,
+     "nota": 1,
+     "volumen": 0.5
+    }
+   ]
+  },
+  {
+   "nombre": "El grito",
+   "compases": 8,
+   "intensidad": 0.9,
+   "intensidad_fin": 0.95,
+   "sensacion": "Todo lo que no se dijo",
+   "por_que": "El tema, una octava más arriba, con todas las voces",
+   "acordes": [
+    [
+     "Em",
+     2
+    ],
+    [
+     "Fmaj7/E",
+     2
+    ],
+    [
+     "Am9",
+     2
+    ],
+    [
+     "Cmaj7",
+     1
+    ],
+    [
+     "Em",
+     1
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia",
+    "contra"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       8,
+       1.5
+      ],
+      [
+       9,
+       0.5
+      ],
+      [
+       8,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       1.5
+      ],
+      [
+       13,
+       3.5
+      ],
+      [
+       12,
+       2
+      ]
+     ]
+    },
+    {
+     "inicio": 16,
+     "notas": [
+      [
+       11,
+       3
+      ],
+      [
+       10,
+       1
+      ],
+      [
+       8,
+       3
+      ]
+     ]
+    },
+    {
+     "inicio": 24,
+     "notas": [
+      [
+       10,
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       8,
+       5
+      ]
+     ]
+    }
+   ],
+   "contra": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       5,
+       8
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       3,
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Sin suelo",
+   "compases": 4,
+   "intensidad": 0.62,
+   "intensidad_fin": 0.4,
+   "sensacion": "Vértigo",
+   "por_que": "El bajo desaparece justo cuando se espera que sostenga",
+   "acordes": [
+    [
+     "Fmaj7",
+     2
+    ],
+    [
+     "Am9",
+     2
+    ]
+   ],
+   "capas": [
+    "pad",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       8,
+       2
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       5,
+       3
+      ]
+     ]
+    }
+   ],
+   "flux": [
+    {
+     "tipo": "voz",
+     "inicio": 6,
+     "dur": 10,
+     "puntos": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "extraneza": 0.5,
+     "octava": 0,
+     "volumen": 0.7
+    }
+   ]
+  },
+  {
+   "nombre": "Lo que falta",
+   "compases": 14,
+   "intensidad": 0.26,
+   "intensidad_fin": 0.1,
+   "sensacion": "La silla vacía",
+   "por_que": "Vuelve el tema, pero pierde notas. Al final suenan Mi y Fa, y el último Mi no llega",
+   "acordes": [
+    [
+     "Em",
+     2
+    ],
+    [
+     "Fmaj7/E",
+     2
+    ],
+    [
+     "Am9",
+     2
+    ],
+    [
+     "Cmaj7",
+     2
+    ],
+    [
+     "Em",
+     2
+    ],
+    [
+     "Fmaj7/E",
+     4
+    ]
+   ],
+   "capas": [
+    "pad",
+    "bajo",
+    "melodia"
+   ],
+   "melodia": [
+    {
+     "inicio": 0,
+     "notas": [
+      [
+       1,
+       1.5
+      ],
+      [
+       2,
+       0.5
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 8,
+     "notas": [
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       1.5
+      ],
+      [
+       6,
+       3.5
+      ]
+     ]
+    },
+    {
+     "inicio": 18,
+     "notas": [
+      [
+       5,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 32,
+     "notas": [
+      [
+       1,
+       1.5
+      ],
+      [
+       2,
+       0.5
+      ],
+      [
+       1,
+       4
+      ]
+     ]
+    },
+    {
+     "inicio": 42,
+     "notas": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
