@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Taller compositivo</title>
+<meta name="claude:search" content="Mesa de trabajo para componer música a partir de sensaciones. Escribes qué tiene que sentirse, lo sitúas en un mapa emocional y Claude propone tres caminos que suenan en la página; luego se desarrolla la pieza, se modela su arco como una montaña de capas y se exportan MIDI, partitura y prompt para Suno. Aspecto de paisaje rojo óxido con una línea azul hielo. Compositor, secuenciador, generador de canciones.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header><h1>Taller compositivo</h1><nav class="scroll"><a href="#caminos">Caminos</a><a href="#retocar">Retocar</a><a href="#musico">Para tocar</a><a href="#llevar">Llevárselo</a><a href="#memoria">Memoria</a></nav></header>
+
+<main>
+<section id="mesa">
+  <form id="intencion">
+    <label for="texto">¿Qué tiene que sentirse?</label>
+    <div class="caja"><textarea id="texto" rows="3" maxlength="600" placeholder="Volver a una ciudad que ya no reconoces"></textarea></div>
+    <div id="mapa" role="group" aria-label="Mapa emocional"><span class="n">Tensión</span><span class="s">Calma</span><span class="o">Oscuro</span><span class="e">Luminoso</span><button type="button" id="punto" aria-label="Punto del mapa emocional. Muévelo con las flechas"></button></div>
+    <p id="lectura" aria-live="polite"></p>
+    <div id="chips" class="chips" role="group" aria-label="Matices"></div>
+    <button class="fuerte" id="proponer">Proponer tres caminos</button>
+  </form>
+  <div id="pieza">
+    <div class="cab"><div><h2 id="titulo"></h2><p id="datos"></p></div><div class="chips" role="group" aria-label="Sonido"><button type="button" id="s-cs80" aria-pressed="true">CS-80 y Flux</button><button type="button" id="s-neutro" aria-pressed="false">Neutro</button></div></div>
+    <div id="paisaje"><canvas id="lienzo" aria-hidden="true"></canvas><div id="asas"></div></div>
+    <div id="tramos" role="group" aria-label="Secciones"></div>
+    <div class="transporte"><button type="button" class="fuerte" id="tocar">Escuchar</button><output id="reloj">0:00</output><button type="button" id="deshacer">Deshacer</button><button type="button" id="rehacer">Rehacer</button></div>
+    <div id="detalle"></div>
+  </div>
+</section>
+<p id="aviso" role="status" hidden></p>
+
+<section id="caminos" class="banda clara">
+  <h2>Tres caminos</h2><p id="origen"></p>
+  <div id="lista"></div>
+  <div class="plan"><div><h3>Cómo crece la pieza entera</h3><div id="arcos" role="group" aria-label="Arco de la pieza"></div></div>
+  <div><label for="minutos">Cuánto dura: <output id="min-o"></output></label><input type="range" id="minutos" min="1.5" max="6" step="0.5"><label class="marca"><input type="checkbox" id="sinperc"> Sin percusión</label></div></div>
+</section>
+
+<section id="retocar" class="banda">
+  <h2>¿Qué le pasa?</h2><p>Di cómo lo oyes. Claude cambia pocas cosas, te cuenta cuáles y siempre puedes deshacer.</p>
+  <div id="reacciones" class="chips"></div>
+  <form id="f-retoque"><label for="retoque">O con tus palabras</label><div class="fila"><input id="retoque" maxlength="400" placeholder="El final se me hace largo y quiero que el tema vuelva más grave" autocomplete="off"><button class="fuerte">Cambiar</button></div></form>
+  <ol id="versiones"></ol>
+</section>
+
+<section id="musico" class="banda hielo">
+  <h2>Para tocar</h2><p id="tono"></p>
+  <div id="acordes"></div>
+  <h3>Para escuchar con atención</h3><ul id="avisos"></ul>
+</section>
+
+<section id="llevar" class="banda">
+  <h2>Llevárselo</h2>
+  <div class="salidas">
+    <div><h3>Paquete para Ableton</h3><p>MIDI por pistas, partitura, ficha y texto para Suno en un .zip.</p><label class="marca"><input type="checkbox" id="conaudio"> Incluir el audio del boceto (tarda un poco)</label><button type="button" class="fuerte" id="bajar">Descargar paquete</button></div>
+    <div><h3>Maqueta y máster</h3><p>La skill genera el sonido completo, las pistas de audio y el mastering. Copia el encargo y pégalo en una conversación con la skill activada.</p><button type="button" class="fuerte" id="encargo">Copiar encargo</button></div>
+    <div><h3>Suno</h3><p>Estilo, exclusiones y estructura, en inglés y sin nombres de artistas.</p><button type="button" class="fuerte" id="suno">Copiar para Suno</button></div>
+  </div>
+  <details id="manual"><summary>Ver el texto copiado</summary><textarea id="copiado" readonly rows="8" aria-label="Último texto copiado"></textarea></details>
+  <details><summary>Abrir una partitura de la skill</summary><label for="pegar">Pega el contenido del archivo .json</label><textarea id="pegar" rows="5"></textarea><button type="button" id="abrir">Abrir</button></details>
+</section>
+
+<section id="memoria" class="banda clara">
+  <div class="dos"><div><h2>Nuestro diccionario</h2><p>Lo que cada palabra significa para vosotros. Claude lo lee antes de proponer.</p>
+  <form id="f-dicc"><label for="palabra">Palabra</label><input id="palabra" maxlength="40" placeholder="Frío" autocomplete="off"><label for="significa">Cómo suena</label><input id="significa" maxlength="200" placeholder="Agudo, separado y sin vibrato" autocomplete="off"><button class="fuerte">Añadir</button></form><dl id="dicc"></dl></div>
+  <div><h2>Piezas guardadas</h2><p id="donde"></p><button type="button" class="fuerte" id="guardar">Guardar esta pieza</button><ul id="piezas"></ul></div></div>
+</section>
+</main>
+<script src="musica.js"></script><script src="sonido.js"></script><script src="ejemplos.js"></script><script src="taller.js"></script><script src="app.js"></script>
+</body></html>
