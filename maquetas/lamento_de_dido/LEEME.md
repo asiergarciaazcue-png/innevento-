@@ -23,3 +23,9 @@ Reinterpretación del lamento de *Dido and Aeneas*, de Henry Purcell (1659-1695)
 Notas del canto, del bajo y de la cuerda leídas en la transcripción de Ruoshi Sun (2022), IMSLP 782247, CC BY-SA 4.0, derivada de Calebe Barros (2021)
 y Les Éditions Outremontaises (2006). La música de Purcell (1689) es de dominio público; los acordes de relleno siguen la armonía de la partitura con una
 disposición propia. El audio de esa transcripción no se ha usado. Si se publica, conviene citar la edición o contrastar con una edición antigua (Cummings, 1889).
+
+## Variante original (`variante.py`, 3:47): «Lo que queda» (título provisional)
+Hecha porque Suno daba problemas con la versión de Purcell (mensaje exacto sin confirmar). Conserva el recorrido y el sonido; bajo, acordes, melodía y final
+son propios. Bajo por tonos en vueltas de 16 blancas (el de Purcell es cromático, de 15), «Recuerda» sustituido por llamadas de dos notas que suben,
+y final por la bemol en lugar del descenso de semitonos. El script compara los intervalos con la partitura de Purcell: coincidencia más larga, 4 seguidos,
+en el bajo. Se usa igual: `python3 variante.py capas capas.pkl` y `python3 variante.py mezcla capas.pkl salida.wav`.

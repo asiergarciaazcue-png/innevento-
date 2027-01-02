@@ -99,10 +99,13 @@ def capa(a):
     y = x*10**(np.interp(tt, xs+[DUR], ys+[ys[-1]])/20); y = y+conv(y)*sal if sal else y
     return k, [10*np.log10((y[:, b[v]:b[v+1]]**2).mean()+1e-12) for v in range(ns)], y.astype(np.float32)
 B_ = sys.modules['base']
-if __name__ == '__main__':
-    if ARG[0] == 'capas': capas(ARG[1]); sys.exit()
-    SRC = pickle.load(open(ARG[1], 'rb')); mx = Z(); print(' '*10, ' '.join(f'{n[:7]:>7}' for n in NOM)); print('segundos  ', ' '.join(f'{s:7.1f}' for s in SEC))
+def mezcla(ent, sal):
+    global SRC
+    SRC = pickle.load(open(ent, 'rb')); mx = Z(); print(' '*10, ' '.join(f'{n[:7]:>7}' for n in NOM)); print('segundos  ', ' '.join(f'{s:7.1f}' for s in SEC))
     with Pool(4) as P:
         for k, e, y in P.imap(capa, T.items(), 1): mx += y; print(f'{k:10}', ' '.join(f'{v:7.1f}' for v in e))
     mx = F2.fil(mx, 30, 'high')*10**(np.interp(tt, [0, 8, SEC[1], SEC[2], SEC[4], SEC[5], SEC[6], SEC[7], DUR], [3.5, .5, .5, 0, 0, 0, 0, 0, 2])/20)*np.interp(tt, [0, 1, T_(B(55)+2.5), DUR], [0, 1, 1, 0])**1.3
-    ref = np.percentile(abs(mx), 99.9); mx = np.tanh(mx/ref*.9); assert np.isfinite(mx).all(); mx *= .5/abs(mx).max(); wavfile.write(ARG[2], SR, (mx.T*(2**31-1)).astype(np.int32))
+    ref = np.percentile(abs(mx), 99.9); mx = np.tanh(mx/ref*.9); assert np.isfinite(mx).all(); mx *= .5/abs(mx).max(); wavfile.write(sal, SR, (mx.T*(2**31-1)).astype(np.int32))
+if __name__ == '__main__':
+    if ARG[0] == 'capas': capas(ARG[1]); sys.exit()
+    mezcla(ARG[1], ARG[2])
