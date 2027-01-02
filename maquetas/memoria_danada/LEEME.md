@@ -1,7 +1,10 @@
 # Memoria dañada
 
-Fragmento de prueba de 42 s: piano íntimo con cinta gastada, cuatro acordes (Am add9, Fmaj7, C con novena y bajo en Mi, Em7 con cuarta) y, debajo, la misma vuelta a un cuarto de velocidad.
+Una vuelta de cuatro acordes que se repite y crece. Sin golpes de metal.
 
-`python3 fragmento.py mezcla.wav` y después `master.py masterizar mezcla.wav -o final.wav --lufs -14`.
+- `fragmento2.py` (versión en curso, 54 s): retrofuturista. Bucle gastado, metal tipo CS-80, coro, voz tipo Flux, grave continuo y ritmo nítido en la última vuelta. Usa los sonidos de `../detras_de_la_pared/v3/piezas3.py`.
+- `fragmento.py` (descartada como dirección, 42 s): piano íntimo con la misma vuelta a un cuarto de velocidad debajo.
 
-Plan de la pieza, pendiente de aprobar: la vuelta se repite y suma capas hasta una masa gastada; al final queda el piano, más roto. Sin golpes de metal.
+`python3 fragmento2.py mezcla.wav` y después `master.py masterizar mezcla.wav -o final.wav --lufs -14`.
+
+Referencias de sonido: Leopold Ross pesa más; en producción, el último disco de Boards of Canada (*Inferno*, 2026). Melodía y acordes propios.
