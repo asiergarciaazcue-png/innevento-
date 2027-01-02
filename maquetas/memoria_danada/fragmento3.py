@@ -1,6 +1,6 @@
 """Memoria dañada, fragmento 3 (56 s): sin percusión. CS-80 al frente, sintetizadores densos y guitarras muy distorsionadas.
 Uso: python3 fragmento3.py salida.wav"""
-import sys
+import sys, pickle
 from fragmento2 import *
 import fragmento2 as F
 from piezas3 import _w
